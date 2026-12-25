@@ -1,0 +1,201 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Wythoff-type games with deleted diagonals and extra jumps: when a Grundy level stays near two lines",
+  "description": "On a board of blocks of side h = 2^k, a position is kept when the XOR of its remainders lies in a set of labels prescribed for the difference of its block quotients. A move lowers one coordinate, or subtracts (hu, hu) with u ≥ 1, or subtracts (hu, hv) with (u, v) in a set J of pairs of positive integers. Let the label counts on both sides be unbounded, let λ_+, λ_- > 1 be slopes, and let J be finite. Then every Grundy level g occupies each allowed diagonal label in exactly one block. Its blocks lie in bounded strips around the two lines if and only if a number Γ, defined by the label counts and the slopes, is finite. This depends neither on g nor on J. Other parts give a forward estimate for every J, general error terms, the growth of J that the full board allows, and a decision procedure. Lean proves all 21 compared statements. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/bounded-strips-wythoff-games-deleted-diagonals",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "Wythoff's game",
+    "combinatorial games",
+    "Grundy values",
+    "Sprague-Grundy function",
+    "discrepancy",
+    "math.CO",
+    "cs.GT",
+    "MSC 2020: 91A46",
+    "MSC 2020: 11B83"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25643260",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://mathdiscoveries.org/results/bounded-strips-wythoff-games-deleted-diagonals",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:1612.03068",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1017/cbo9780511807251.019",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:1207.0765",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.5281/zenodo.8273216",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1017/9780511820809.008",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://dcartermath.github.io/drafts/VVWN.pdf",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1016/j.disc.2007.12.089",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://math.colgate.edu/~integers/mg2/mg2.pdf",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:2609.31336",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:0901.4683",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1007/s00182-025-00953-3",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2512.11601",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2208.00041",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2408.02851",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "https://cs.uwaterloo.ca/journals/JIS/VOL17/Larsson/larsson5.pdf",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1007/s11047-016-9581-2",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.tcs.2010.11.015",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:1201.3350",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1608.01025",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.37236/8905",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:1904.08339",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2602.17735",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1016/j.tcs.2024.114775",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.disc.2018.03.003",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2510.11767",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2503.19696",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.37236/607",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:0710.3632",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2008.03503",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.2197/ipsjjip.28.970",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:1206.4485",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2610.30427",
+      "relation": "references",
+      "scheme": "arxiv"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems."
+}

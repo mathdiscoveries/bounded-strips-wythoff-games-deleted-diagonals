@@ -1,0 +1,251 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "3200af5345d5c241ba5d5dd60d4d3bf7b864ff6f51de2d7da6015f709d0f631a",
+    "lake-manifest.json": "0fe942b9abb9839d75a55c84b54944c4fbb9706fb190b6b23bff15e77ae75e02",
+    "lakefile.toml": "46a9b79708cb013e9a90549badd57a41513452254f937386ec8afd3d2e4b846f",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "e76096e39b7397f73bfbb0e4848dcadfe6cadf5435d093155efe6c6a7f54b906",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "Arxiv161203068WythoffGriDeepen.Present",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "Arxiv161203068WythoffGriDeepen.Present",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "Arxiv161203068WythoffGriDeepen.SlopesConverge",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "Arxiv161203068WythoffGriDeepen.SumCondition",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "Arxiv161203068WythoffGriDeepen.alpha",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "Arxiv161203068WythoffGriDeepen.bounded_error_converse_fails",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "Arxiv161203068WythoffGriDeepen.discrepancy",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "Arxiv161203068WythoffGriDeepen.exact_criterion_lower",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "Arxiv161203068WythoffGriDeepen.exact_criterion_upper",
+        "details": [
+          "ENNReal.toReal",
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "Arxiv161203068WythoffGriDeepen.forwardConst",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "Arxiv161203068WythoffGriDeepen.fullSlope",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "Arxiv161203068WythoffGriDeepen.fullSlope",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "Arxiv161203068WythoffGriDeepen.gamma",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "Arxiv161203068WythoffGriDeepen.gamma",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "Arxiv161203068WythoffGriDeepen.halfSlopes",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "Arxiv161203068WythoffGriDeepen.halfSlopes",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "Arxiv161203068WythoffGriDeepen.half_board_example",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "Arxiv161203068WythoffGriDeepen.jumpCount",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "Arxiv161203068WythoffGriDeepen.lineDist",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "Arxiv161203068WythoffGriDeepen.lineDist",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "Arxiv161203068WythoffGriDeepen.mex",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "Arxiv161203068WythoffGriDeepen.mu",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "Arxiv161203068WythoffGriDeepen.wythoff_strip_theorem",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "Arxiv161203068WythoffGriDeepen.wythoff_strip_theorem",
+        "details": [
+          "ENNReal.toReal",
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      }
+    ],
+    "nonvacuity": {
+      "Arxiv161203068WythoffGriDeepen.bounded_error_converse_fails": "True",
+      "Arxiv161203068WythoffGriDeepen.bounded_error_forward": "∃ (k : ℕ) (L : Arxiv161203068WythoffGriDeepen.Board k) (_ : Arxiv161203068WythoffGriDeepen.LabelsUnbounded L) (J : Arxiv161203068WythoffGriDeepen.JumpSet) (_ : Set.Finite J) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ) (_ : ∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) (g : ℕ) (_ : ∀ (s : Arxiv161203068WythoffGriDeepen.Side), Arxiv161203068WythoffGriDeepen.countError L lam s =O[Filter.atTop] fun (x : ℕ) => 1), True",
+      "Arxiv161203068WythoffGriDeepen.exact_criterion": "∃ (k : ℕ) (L : Arxiv161203068WythoffGriDeepen.Board k) (_ : Arxiv161203068WythoffGriDeepen.LabelsUnbounded L) (J : Arxiv161203068WythoffGriDeepen.JumpSet) (_ : Set.Finite J) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ) (_ : ∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) (g : ℕ), True",
+      "Arxiv161203068WythoffGriDeepen.exact_criterion_independent": "∃ (k : ℕ) (L : Arxiv161203068WythoffGriDeepen.Board k) (_ : Arxiv161203068WythoffGriDeepen.LabelsUnbounded L) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ) (_ : ∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) (J : Arxiv161203068WythoffGriDeepen.JumpSet) (J' : Arxiv161203068WythoffGriDeepen.JumpSet) (_ : Set.Finite J) (_ : Set.Finite J') (g : ℕ) (g' : ℕ), True",
+      "Arxiv161203068WythoffGriDeepen.exact_criterion_lower": "∃ (k : ℕ) (L : Arxiv161203068WythoffGriDeepen.Board k) (_ : Arxiv161203068WythoffGriDeepen.LabelsUnbounded L) (J : Arxiv161203068WythoffGriDeepen.JumpSet) (_ : Set.Finite J) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ) (_ : ∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) (g : ℕ) (K₀ : ℝ) (_ : ∀ (s : Arxiv161203068WythoffGriDeepen.Side) (a b : ℕ), Arxiv161203068WythoffGriDeepen.SideBlock L J g s a b → |↑b - lam s * ↑a| ≤ K₀), True",
+      "Arxiv161203068WythoffGriDeepen.exact_criterion_upper": "∃ (k : ℕ) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ) (_ : ∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s), True",
+      "Arxiv161203068WythoffGriDeepen.forward_estimate": "∃ (k : ℕ) (L : Arxiv161203068WythoffGriDeepen.Board k) (_ : Arxiv161203068WythoffGriDeepen.LabelsUnbounded L) (J : Arxiv161203068WythoffGriDeepen.JumpSet) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ) (_ : ∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) (g : ℕ) (s : Arxiv161203068WythoffGriDeepen.Side) (a : ℕ) (b : ℕ) (_ : Arxiv161203068WythoffGriDeepen.SideBlock L J g s a b), True",
+      "Arxiv161203068WythoffGriDeepen.full_board_bounded_iff": "∃ (k : ℕ) (f : ℕ → ℕ) (_ : Monotone f), True",
+      "Arxiv161203068WythoffGriDeepen.full_board_bounded_violation": "∃ (k : ℕ) (f : ℕ → ℕ) (_ : Monotone f) (_ : ¬∃ (K : ℕ), ∀ (R : ℕ), f R ≤ K), True",
+      "Arxiv161203068WythoffGriDeepen.full_board_slopes": "∃ (k : ℕ), True",
+      "Arxiv161203068WythoffGriDeepen.full_board_slopes_iff": "∃ (k : ℕ) (f : ℕ → ℕ) (_ : Monotone f), True",
+      "Arxiv161203068WythoffGriDeepen.full_board_slopes_violation": "∃ (k : ℕ) (f : ℕ → ℕ) (_ : Monotone f) (_ : ¬(fun (R : ℕ) => ↑(f R)) =o[Filter.atTop] fun (R : ℕ) => ↑R), True",
+      "Arxiv161203068WythoffGriDeepen.general_error_converse": "∃ (k : ℕ) (L : Arxiv161203068WythoffGriDeepen.Board k) (_ : Arxiv161203068WythoffGriDeepen.LabelsUnbounded L) (J : Arxiv161203068WythoffGriDeepen.JumpSet) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ) (_ : ∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) (g : ℕ) (F : ℕ → ℝ) (_ : Arxiv161203068WythoffGriDeepen.IsErrorFunction F) (_ : Arxiv161203068WythoffGriDeepen.SumCondition F (Arxiv161203068WythoffGriDeepen.slopeProduct lam)) (_ : (fun (T : ℕ) => ↑(Arxiv161203068WythoffGriDeepen.jumpCount J ↑T)) =O[Filter.atTop] F) (_ : Arxiv161203068WythoffGriDeepen.MeetsAllLines L J g) (_ : Arxiv161203068WythoffGriDeepen.BlocksWithin L J g lam F) (s : Arxiv161203068WythoffGriDeepen.Side), True",
+      "Arxiv161203068WythoffGriDeepen.general_error_converse_fails": "True",
+      "Arxiv161203068WythoffGriDeepen.general_error_forward": "∃ (k : ℕ) (L : Arxiv161203068WythoffGriDeepen.Board k) (_ : Arxiv161203068WythoffGriDeepen.LabelsUnbounded L) (J : Arxiv161203068WythoffGriDeepen.JumpSet) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ) (_ : ∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) (g : ℕ) (F : ℕ → ℝ) (_ : Arxiv161203068WythoffGriDeepen.IsErrorFunction F) (_ : (fun (T : ℕ) => ↑(Arxiv161203068WythoffGriDeepen.jumpCount J ↑T)) =O[Filter.atTop] F) (_ : ∀ (s : Arxiv161203068WythoffGriDeepen.Side), Arxiv161203068WythoffGriDeepen.countError L lam s =O[Filter.atTop] F), True",
+      "Arxiv161203068WythoffGriDeepen.half_board_example": "True",
+      "Arxiv161203068WythoffGriDeepen.level_formula_decidable": "True",
+      "Arxiv161203068WythoffGriDeepen.occupancy": "∃ (k : ℕ) (L : Arxiv161203068WythoffGriDeepen.Board k) (_ : Arxiv161203068WythoffGriDeepen.LabelsUnbounded L) (J : Arxiv161203068WythoffGriDeepen.JumpSet) (_ : Set.Finite J) (g : ℕ) (e : ℤ) (c : Fin (2 ^ k)) (_ : c ∈ L e), True",
+      "Arxiv161203068WythoffGriDeepen.power_error_admissible": "∃ (c : ℝ) (_ : 0 < c) (_ : c < 1) (Lam : ℝ) (_ : 1 < Lam), True",
+      "Arxiv161203068WythoffGriDeepen.sublinear_error_iff": "∃ (k : ℕ) (L : Arxiv161203068WythoffGriDeepen.Board k) (_ : Arxiv161203068WythoffGriDeepen.LabelsUnbounded L) (J : Arxiv161203068WythoffGriDeepen.JumpSet) (_ : Set.Finite J) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ) (_ : ∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) (g : ℕ), True",
+      "Arxiv161203068WythoffGriDeepen.wythoff_strip_theorem": "True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "Arxiv161203068WythoffGriDeepen.bounded_error_converse_fails": "dd822a612cae72c32d68e2d2bbf50d08e65704d499492eedeefff16da5c4d9b6",
+      "Arxiv161203068WythoffGriDeepen.bounded_error_forward": "060f0447ca75fadc00c7c39f218d9f1f77aaaa0267d1314bd9817c67c68f2f40",
+      "Arxiv161203068WythoffGriDeepen.exact_criterion": "035b165f3cff49563d088612681851049f05b57134b879707040f96f24e77f3a",
+      "Arxiv161203068WythoffGriDeepen.exact_criterion_independent": "9211d3b6c0f2fc33e4812e90b1b1f870163b7bf5925bc31132eae54efdbc6440",
+      "Arxiv161203068WythoffGriDeepen.exact_criterion_lower": "fd855f4e7035735a42803440af35bd420fd25b154a9a01a289f0275a5808d810",
+      "Arxiv161203068WythoffGriDeepen.exact_criterion_upper": "aae955b3861e2613ec101566e1a333e942b81d1ccba3e95fd61a51966fffddec",
+      "Arxiv161203068WythoffGriDeepen.forward_estimate": "ba8b16cdb6d9d1536d28624b205fcb84acc20d4e810b5fef0fc60f196671d151",
+      "Arxiv161203068WythoffGriDeepen.full_board_bounded_iff": "019fb273ba6308d6edb42b0755bc3d4edbff8955ac1ec94bba419d2c559839ce",
+      "Arxiv161203068WythoffGriDeepen.full_board_bounded_violation": "3325b4fcc28a6410dcb2e9cbb3ae966f51c53ba836bdfbf875d1d97456f26792",
+      "Arxiv161203068WythoffGriDeepen.full_board_slopes": "c02ac541e901d397abc457707e6866295b342c056250ba2b9a3523f1724d542a",
+      "Arxiv161203068WythoffGriDeepen.full_board_slopes_iff": "7d436d9f6945ac582785783a78f31a5a0572f66bc24f839826c0a676306da14d",
+      "Arxiv161203068WythoffGriDeepen.full_board_slopes_violation": "0cc436216599fe01a93a1d42fd789dddbf2689648e9e9a271563c978bc89269b",
+      "Arxiv161203068WythoffGriDeepen.general_error_converse": "6323191775333fb80fdf0268cf62b74eed536330d24ef82e8be900ee1a9199bf",
+      "Arxiv161203068WythoffGriDeepen.general_error_converse_fails": "a11628ff7b72cc13126b50b892fa7241a5e3ba6bf8d31c94f87ca5cfdb324b9b",
+      "Arxiv161203068WythoffGriDeepen.general_error_forward": "e5d38b47bb841facab56ca4cac4fbcd79fb2d811a7507f3f324fc2bc89d86127",
+      "Arxiv161203068WythoffGriDeepen.half_board_example": "4e511a192d6db8a3abb78fa50b0635194a245709d6480c6cac417c41524b6032",
+      "Arxiv161203068WythoffGriDeepen.level_formula_decidable": "fc3d2ab2628cce78b30145fe58a4ddaa1393dfcef0c5a81e63ac4c46136f61a9",
+      "Arxiv161203068WythoffGriDeepen.occupancy": "68932352dd5d5b8a326b6c2ac6f42dd9d3e28042d5cd6eb9fb4be1b618b80331",
+      "Arxiv161203068WythoffGriDeepen.power_error_admissible": "29b5ee9c0b9e2f850cf8f1f18781b24363e22b9b4cda86e8774ab0851dc7ce02",
+      "Arxiv161203068WythoffGriDeepen.sublinear_error_iff": "cccf609fc7867e8c48fc6314d66203bc7d16252a41a894e94c723a69099d7557",
+      "Arxiv161203068WythoffGriDeepen.wythoff_strip_theorem": "a6591787971aa14a51bea576aa7067b1fb4ea8d7d1fa46af1460929e5b3cd54d"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "Arxiv161203068WythoffGriDeepen"
+}

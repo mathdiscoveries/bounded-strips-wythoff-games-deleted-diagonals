@@ -1,0 +1,396 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Wythoff-type games with deleted diagonals and extra jumps: when a Grundy level stays near two lines"
+  description: "On a board of blocks of side h = 2^k, a position is kept when the XOR of its remainders lies in a set of labels prescribed for the difference of its block quotients. A move lowers one coordinate, or subtracts (hu, hu) with u ≥ 1, or subtracts (hu, hv) with (u, v) in a set J of pairs of positive integers. Let the label counts on both sides be unbounded, let λ_+, λ_- > 1 be slopes, and let J be finite. Then every Grundy level g occupies each allowed diagonal label in exactly one block. Its blocks lie in bounded strips around the two lines if and only if a number Γ, defined by the label counts and the slopes, is finite. This depends neither on g nor on J. Other parts give a forward estimate for every J, general error terms, the growth of J that the full board allows, and a decision procedure. Lean proves all 21 compared statements. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/bounded-strips-wythoff-games-deleted-diagonals"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO", "cs.GT"]
+  msc2020: ["91A46", "11B83"]
+
+sources:
+  - title: "Wythoff-type games with deleted diagonals and extra jumps: when a Grundy level stays near two lines"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.25643260"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25643260"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion page of this package. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/bounded-strips-wythoff-games-deleted-diagonals."
+  - title: "Generalized Algorithm for Wythoff's Game with Basis Vector (2^b, 2^b)"
+    authors:
+      - "Shubham Aggarwal"
+      - "Jared Geller"
+      - "Shuvom Sadhuka"
+      - "Max Yu"
+    id: "https://arxiv.org/abs/1612.03068"
+    type: paper
+    location: "Definition 3.1, Theorems 3.1 and 3.2, and Section 4"
+    relationship: background
+    author_endorsement: n/a
+    note: "Studies the (a, a) game, in which the diagonal moves subtract positive multiples of (a, a). For a = 2^b it gives algorithms for the cold positions. The slope (1 + √(1 + 4h²)) / (2h) agrees with the radical in its Asymptote Conjecture."
+  - title: "More on the Sprague–Grundy function for Wythoff's game"
+    authors:
+      - "Gabriel Nivasch"
+    id: "https://doi.org/10.1017/cbo9780511807251.019"
+    type: paper
+    location: "Theorems 1.1, 2.3 and 2.15; Games of No Chance 3 (2009), 377-410"
+    relationship: background
+    author_endorsement: n/a
+    note: "For Wythoff's game (h = 1, full board, no extra jumps) it proves that every level g occupies every diagonal and stays within a bounded distance of the cold positions. This is the special case that the present statements extend."
+  - title: "Maharaja Nim, Wythoff's Queen meets the Knight"
+    authors:
+      - "Urban Larsson"
+      - "Johan Wästlund"
+    id: "https://arxiv.org/abs/1207.0765"
+    type: paper
+    location: "Theorem 1.2, Lemma 1.4, Question 2 and Conjecture 4.1"
+    relationship: background
+    author_endorsement: n/a
+    note: "For the two extra jumps (1, 2) and (2, 1) with h = 1 on the full board, the cold positions stay within a bounded distance of the lines of golden-ratio slope. The paper asks about general finite sets of extra moves. Its Question 2 asks whether one can decide if some cold position satisfies a given linear inequality."
+  - title: "Permutations of the Natural Numbers with Prescribed Difference Multisets"
+    authors:
+      - "Peter Hegarty"
+      - "Urban Larsson"
+    id: "https://doi.org/10.5281/zenodo.8273216"
+    type: paper
+    location: "Proposition 3.1, Theorem 3.3 and Proposition 3.4; Integers 6 (2006), A3; copy at https://math.colgate.edu/~integers/g3/g3.pdf"
+    relationship: background
+    author_endorsement: n/a
+    note: "Greedy permutations with prescribed differences. For g = 0 and J empty they give the occupancy statement, and the limits of the slopes when the densities of the differences exist and are positive."
+  - title: "Harnessing the unwieldy MEX function"
+    authors:
+      - "Aviezri Fraenkel"
+      - "Udi Peled"
+    id: "https://doi.org/10.1017/9780511820809.008"
+    type: paper
+    location: "Theorem 4.3; Games of No Chance 4 (2015), 77-94"
+    relationship: background
+    author_endorsement: n/a
+    note: "For strictly increasing complementary sequences A and B, both are approximately linear if and only if their difference is. The two sides here need not form such a pair."
+  - title: "Various Variants of Wythoff Nim"
+    authors:
+      - "Daniel Carter"
+    id: "https://dcartermath.github.io/drafts/VVWN.pdf"
+    type: paper
+    location: "Theorems 1 and 2, and Conjecture 3; draft (2022)"
+    relationship: background
+    author_endorsement: n/a
+    note: "Restricts the common moves to multiples of k, and studies generalized diagonal moves and finite sets of extra jumps. No positions are removed from the board. Its Conjecture 3 is about the stability of the cold positions under a change of the finite set of jumps."
+  - title: "Geometrical extensions of Wythoff's game"
+    authors:
+      - "Eric Duchêne"
+      - "Sylvain Gravier"
+    id: "https://doi.org/10.1016/j.disc.2007.12.089"
+    type: paper
+    location: "Lemma 14 and Proposition 15; Discrete Mathematics 309 (2009), 3595-3608"
+    relationship: background
+    author_endorsement: n/a
+    note: "Describes the cold positions of the game with h = 2 on the full board without extra jumps."
+  - title: "A generalized diagonal Wythoff Nim"
+    authors:
+      - "Urban Larsson"
+    id: "https://math.colgate.edu/~integers/mg2/mg2.pdf"
+    type: paper
+    location: "Theorem 1; Integers 12 (2012)"
+    relationship: background
+    author_endorsement: n/a
+    note: "Adds the multiples of (1, 2) and (2, 1) as jumps to Wythoff's game and proves that the slopes of the cold positions do not converge. This is one instance of non-convergence under linear growth of the number of jumps."
+  - title: "Greedy queens and the golden ratio"
+    authors:
+      - "Boon Suan Ho"
+    id: "https://arxiv.org/abs/2609.31336"
+    type: paper
+    location: "Theorem 1 and Lemma 6"
+    relationship: background
+    author_endorsement: n/a
+    note: "A greedy placement of queens stays within a bounded distance of lines given by the golden ratio. Its rule also excludes antidiagonals, which no set of positive jumps expresses."
+  - title: "Restrictions of m-Wythoff Nim and p-complementary Beatty Sequences"
+    authors:
+      - "Urban Larsson"
+    id: "https://arxiv.org/abs/0901.4683"
+    type: paper
+    location: "Theorem 2.1; Games of No Chance 4"
+    relationship: background
+    author_endorsement: n/a
+    note: "Restricted games whose cold positions are given by p-complementary Beatty sequences, with exact differences."
+  - title: "Wythoff's Nim with Finite Alterations"
+    authors: ["Mirabel Hu", "Daniel Sleator", "William Tsin"]
+    id: "https://arxiv.org/abs/2408.02851"
+    type: paper
+    location: "Theorem 1"
+    relationship: background
+    author_endorsement: n/a
+    note: "Changes finitely many outcomes and obtains asymptotic agreement after translation. The proof gives the strip at level zero for h = 1, no jumps and any finite set of deleted signed differences."
+  - title: "Wythoff Nim Extensions and Splitting Sequences"
+    authors: ["Urban Larsson"]
+    id: "https://cs.uwaterloo.ca/journals/JIS/VOL17/Larsson/larsson5.pdf"
+    type: paper
+    location: "Journal of Integer Sequences 17 (2014), 14.5.7, abstract"
+    relationship: background
+    author_endorsement: n/a
+    note: "Splitting for symmetric (1,2)-GDWN gives a stronger conclusion in that special case."
+  - title: "Automatic proofs in combinatorial game theory"
+    authors: ["Bastien Mignoty", "Antoine Renard", "Michel Rigo", "Markus A. Whiteland"]
+    id: "https://doi.org/10.1007/s00182-025-00953-3"
+    type: paper
+    location: "Theorems 2.5, 2.15 and 4.2 and the concluding section; International Journal of Game Theory 54 (2025), 35"
+    relationship: background
+    author_endorsement: n/a
+    note: "Automatic proofs about variants of Wythoff's game once a finite automaton recognizes the candidate positions. The decision procedure here assumes no automaton."
+  - title: "Variants of Wythoff game with terminal positions or blocking maneuvers"
+    authors: ["Antoine Renard", "Michel Rigo"]
+    id: "https://arxiv.org/abs/2512.11601"
+    type: paper
+    location: "Corollaries 19 and 20"
+    relationship: background
+    author_endorsement: n/a
+    note: "Bounded distance from a line of golden-ratio slope when the terminal positions are those with x + y at most ℓ. After subtracting ℓ + 1 from both coordinates this is the board with h = 1, the differences of absolute value at most ℓ deleted and no jumps."
+  - title: "Relaxed Wythoff has All Beatty Solutions"
+    authors: ["Jon Kay", "Geremías Polanco"]
+    id: "https://arxiv.org/abs/2208.00041"
+    type: paper
+    location: "Abstract and Theorems 2 to 4"
+    relationship: background
+    author_endorsement: n/a
+    note: "Games whose cold positions are exact pairs of complementary Beatty sequences, by a function that limits the moves on both piles."
+  - title: "(1,2)-GDWN splits"
+    authors: ["Urban Larsson"]
+    id: "https://arxiv.org/abs/1206.4485"
+    type: paper
+    location: "Lemma 3 and Theorems 4 and 5"
+    relationship: background
+    author_endorsement: n/a
+    note: "Splitting of the cold positions for (1,2)-GDWN, which adds all multiples of (1, 2) and (2, 1) to the classical game."
+  - title: "A remoteness formula for generalized Wythoff games"
+    authors: ["Raúl Sánchez Galán", "Yijie Xu"]
+    id: "https://arxiv.org/abs/2610.30427"
+    type: paper
+    location: "Section 4, equation (13), and Definition 2.2 with equation (4)"
+    relationship: background
+    author_endorsement: n/a
+    note: "Quotes the exact cold positions of the generalized Wythoff games and gives the length of play from every position. The game with removals that differ by at most one is the full board with h = 1 and the jumps |u − v| = 1, of slope 1 + √2."
+  - title: "A cellular automaton for blocking queen games"
+    authors: ["Matthew Cook", "Urban Larsson", "Turlough Neary"]
+    id: "https://doi.org/10.1007/s11047-016-9581-2"
+    type: paper
+    location: "Section 1, p. 3, and Theorem 1; arXiv:1506.01431v1; Natural Computing 16 (2017), 397-410"
+    relationship: background
+    author_endorsement: n/a
+    note: "Recalls Wythoff's formula for the cold positions of the classical game. That is the case h = 1, full board, no jumps, level zero of the strip, the occupancy and the decision statement."
+  - title: "Invariant and dual subtraction games resolving the Duchêne–Rigo conjecture"
+    authors: ["Urban Larsson", "Peter Hegarty", "Aviezri S. Fraenkel"]
+    id: "https://doi.org/10.1016/j.tcs.2010.11.015"
+    type: paper
+    location: "Example 2 with equation (1.8), and Theorem 1.2; arXiv:1005.4162v1; Theoretical Computer Science 412 (2011), 729-735"
+    relationship: background
+    author_endorsement: n/a
+    note: "Recalls Wythoff's formula for the cold positions of the classical game. That is the case h = 1, full board, no jumps, level zero of the strip, the occupancy and the decision statement."
+  - title: "Rational Heap Games"
+    authors: ["Urban Larsson"]
+    id: "https://arxiv.org/abs/1201.3350"
+    type: paper
+    location: "Section 3, equation (8), p. 7, and Theorem 1; version 2"
+    relationship: background
+    author_endorsement: n/a
+    note: "Recalls Wythoff's formula for the cold positions of the classical game. That is the case h = 1, full board, no jumps, level zero of the strip, the occupancy and the decision statement."
+  - title: "m-Modular Wythoff"
+    authors: ["Tanya Khovanova", "Shuheng Niu"]
+    id: "https://arxiv.org/abs/1608.01025"
+    type: paper
+    location: "Section 2.2, equation (2), p. 3, and Theorem 5; version 2"
+    relationship: background
+    author_endorsement: n/a
+    note: "Recalls Wythoff's formula for the cold positions of the classical game. That is the case h = 1, full board, no jumps, level zero of the strip, the occupancy and the decision statement."
+  - title: "Queens in Exile: Non-attacking Queens on Infinite Chess Boards"
+    authors: ["F. Michel Dekking", "Jeffrey Shallit", "N. J. A. Sloane"]
+    id: "https://doi.org/10.37236/8905"
+    type: paper
+    location: "Full text of Section 6 with Theorem 20 and Corollary 21, and of Theorem 16 with its proof; also Section 2, equation (2), and Section 8, equations (54) and (55); Electronic Journal of Combinatorics 27(1) (2020), P1.52"
+    relationship: background
+    author_endorsement: n/a
+    note: "Their greedy queens on a spiral have the coordinates of the cold positions with h = 1, no jumps and exactly the differences 0 and ±M_n kept, for their sequence M_n. Theorem 16 and Corollary 21 keep these within a bounded distance of the line whose slope is the Tribonacci constant. Also recalls Wythoff's formula for the classical game."
+  - title: "A modification of Wythoff's Nim"
+    authors: ["Robbert Fokkink", "Dan Rust"]
+    id: "https://arxiv.org/abs/1904.08339"
+    type: paper
+    location: "Section 1, p. 2, Theorem 1, Lemma 2 and Section 9; version 2"
+    relationship: background
+    author_endorsement: n/a
+    note: "Recalls from Blass and Fraenkel that every level occupies every diagonal of the classical game, and recalls the generalized Wythoff games with removals that differ by less than a fixed number. Splythoff Nim has the same cold positions as the greedy queens on a spiral, with bounded discrepancy quoted from Adamczewski."
+  - title: "The Golden Sieve"
+    authors: ["Benoit Cloitre"]
+    id: "https://arxiv.org/abs/2602.17735"
+    type: paper
+    location: "Full text of Section 2.5 and of Sections 3.1 to 4.4 with the proofs; version 2"
+    relationship: background
+    author_endorsement: n/a
+    note: "For the sieve on the numbers an + b with a at least 2 and 0 ≤ b < a, the shifted pairs of survivors and deletions are the cold positions with h = 1, no jumps and exactly the differences ±(δ_n − σ_n) kept. Theorem 4.6 gives the slope (a + √(a² + 4a))/2 and Lemma 4.4 leads to the bounded distance. Also recalls Wythoff's formula."
+  - title: "Subtraction games in more than one dimension"
+    authors: ["Urban Larsson", "Indrajit Saha", "Makoto Yokoo"]
+    id: "https://doi.org/10.1016/j.tcs.2024.114775"
+    type: paper
+    location: "Section 2.3, p. 8, and Theorem 7; arXiv:2307.12458v4; Theoretical Computer Science 1016 (2024), 114775"
+    relationship: background
+    author_endorsement: n/a
+    note: "Recalls the theorem of Larsson and Wästlund on Maharaja Nim, which is the strip for h = 1, the full board and the two knight jumps at level zero. Its own results concern finite sets of moves."
+  - title: "Patterns in the generalized Fibonacci word, applied to games"
+    authors: ["Lior Goldberg", "Aviezri S. Fraenkel"]
+    id: "https://doi.org/10.1016/j.disc.2018.03.003"
+    type: paper
+    location: "Abstract only. The full text could not be opened; Discrete Mathematics 341 (2018), 1675-1687"
+    relationship: background
+    author_endorsement: n/a
+    note: "By its abstract, studies when the cold positions of a game are preserved if they are a pair of complementary Beatty sequences. Nothing more is claimed for it."
+  - title: "A Variant of Wythoff's Game Defined by Hofstadter's G-Sequence"
+    authors: ["Kahori Komaki", "Ryohei Miyadera", "Aoi Murakami"]
+    id: "https://arxiv.org/abs/2510.11767"
+    type: paper
+    location: "Definitions 2 and 10, Theorems 2 and 3 and Lemma 8; version 3"
+    relationship: background
+    author_endorsement: n/a
+    note: "After a shift by three in both coordinates its cold positions are those with h = 1, the differences of absolute value at most 2 deleted and no jumps. They stay within a bounded distance of the golden-ratio line."
+  - title: "Fibonacci-like partitions and their associated piecewise-defined permutations"
+    authors: ["Jon Asier Bárcena-Petisco", "Luis Martínez", "María Merino", "Juan Manuel Montoya", "Antonio Vera-López"]
+    id: "https://arxiv.org/abs/2503.19696"
+    type: paper
+    location: "Corollary 3.3, Theorem 5.1 and Lemma 5.5; version 1"
+    relationship: background
+    author_endorsement: n/a
+    note: "Its pairs with v_n = 2⌊φn⌋ + n and u_n the increasing complement give one symmetric board with h = 1 and no jumps whose cold positions stay within a bounded distance of a line of slope 2φ."
+  - title: "Blocking Wythoff Nim"
+    authors: ["Urban Larsson"]
+    id: "https://doi.org/10.37236/607"
+    type: paper
+    location: "Theorem 1.1 and Section 4; Electronic Journal of Combinatorics 18 (2011), P120"
+    relationship: background
+    author_endorsement: n/a
+    note: "Recalls Wythoff's formula for the cold positions of the classical game. That is the case h = 1, full board, no jumps, level zero of the strip, the occupancy and the decision statement."
+  - title: "2-pile Nim with a Restricted Number of Move-size Imitations"
+    authors: ["Urban Larsson"]
+    id: "https://arxiv.org/abs/0710.3632"
+    type: paper
+    location: "Full text of Section 1.4.5 and of the appendix by P. Hegarty with its proofs; also Section 1.2 and the statement of Proposition 1; version 3"
+    relationship: background
+    author_endorsement: n/a
+    note: "Hegarty's appendix, equation (11), proves for every integer h at least 1 that the cold positions of (h,1)-Wythoff Nim stay within a bounded distance of the lines of slope (1 + √(1 + 4h²))/(2h) and its reciprocal. For h a power of two these are the cold blocks of the full board without jumps, so this is the strip there at level zero. By Proposition 1 the cold positions of (h,m)-Wythoff Nim are the cold blocks when all labels are kept on the differences divisible by m and none elsewhere, and Section 1.4.5 quotes linear bounds for them from a thesis of Hadad. Also recalls Wythoff's formula for the classical game."
+  - title: "Self-similarity of P-positions of (2n+1)-dimensional Wythoff's game"
+    authors: ["Yanxi Li", "Wen Wu"]
+    id: "https://arxiv.org/abs/2008.03503"
+    type: paper
+    location: "Theorem 1, p. 2; version 2"
+    relationship: background
+    author_endorsement: n/a
+    note: "Recalls Wythoff's formula for the cold positions of the classical game. That is the case h = 1, full board, no jumps, level zero of the strip, the occupancy and the decision statement."
+  - title: "Variant of Wythoff's Game-Corner Two Rooks"
+    authors: ["Kai Hirokawa", "Ryohei Miyadera", "Yusuke Sakamoto", "Koki Suetsugu"]
+    id: "https://doi.org/10.2197/ipsjjip.28.970"
+    type: paper
+    location: "Theorem 3, p. 971; Journal of Information Processing 28 (2020), 970-975"
+    relationship: background
+    author_endorsement: n/a
+    note: "Recalls Wythoff's formula for the cold positions of the classical game. That is the case h = 1, full board, no jumps, level zero of the strip, the occupancy and the decision statement."
+
+lean:
+  version: "leanprover/lean4:v4.35.0"
+  mathlib_version: "v4.35.0"
+  target: "Arxiv161203068WythoffGriDeepen"
+  challenge_file: "Challenge.lean"
+  solution_file: "Solution.lean"
+  comparator_config: "comparator.json"
+  verify_file: "Arxiv161203068WythoffGriDeepen/Verify.lean"
+  sanity_file: "Arxiv161203068WythoffGriDeepen/Sanity.lean"
+
+verification:
+  status: "verified"
+  compared_theorems: 21
+  exact_claims: 21
+  total_claims: 21
+  sorry_count: 0
+  native_decide_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  human_refereed: false
+  disclosure: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations:
+  - title: "Refutation of the General Grid Conjecture for the (a, a) Wythoff Game at a = 47"
+    id: "arxiv-1612-03068-wythoff-grid-conjecture"
+    relationship: independent
+    note: "A package by the same author on another question from arXiv:1612.03068, the number of cold positions of the (a, a) game in a finite square. No code is shared. The identifier is the package slug."
+
+status:
+  scope: "All 21 compared statements, with no external hypothesis."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "Lean checks the proofs and reports the axioms of the library theorems."
+      prompting_notes: "The statements and the proofs were written from the source statement and its written proof."
+  spend_usd: "not tracked"
+  notes: "AI systems handled mathematical discovery, proof drafting and Lean 4 formalization. The human author built and operated the automated workflow and oversees release decisions. The Lean 4 kernel checked the library and Verify.lean reported the axioms. Challenge.lean contains sorry placeholders for the comparator. Specific AI model names and versions are not included in this archive."
+
+fidelity:
+  divergences: "The statements follow the source part by part. Label counts are sums over natural numbers below the ceiling of a real argument, Γ is an extended nonnegative real number, and a formula in the decision problem is given as a word in postfix order with numerators and denominators. Some statements say slightly more than the source: the constant of the forward estimate is written out, and the two examples include that their label counts are unbounded. The constant of the quantitative sufficiency is proved to exist and is not written out. The decision procedure is one bounded search with a proved bound, where the written proof first distinguishes cases."
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: "No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "Arxiv161203068WythoffGriDeepen"
+  theorems:
+    - name: "wythoff_strip_theorem"
+      informal: "The whole theorem in one statement: the conjunction of the statements of the 20 other compared theorems."
+    - name: "forward_estimate"
+      informal: "Let both label counts be unbounded, let λ_+, λ_- > 1, and let J be any set of jumps. For every g, every level-g block of side s with smaller coordinate a and larger coordinate b satisfies |b - λ_s a| ≤ C (1 + g + M(b) + Δ(b)). The constant C is explicit and depends only on h, λ_+ and λ_-."
+    - name: "occupancy"
+      informal: "Let both label counts be unbounded and let J be finite. For every g, every allowed diagonal label is occupied by level g in exactly one block."
+    - name: "bounded_error_forward"
+      informal: "Let both label counts be unbounded, let λ_+, λ_- > 1, and let J be finite. If Q_s(D) = μ_s D + O(1) for both signs, then for every g the level-g blocks satisfy b = λ_s a + O(1) on both sides."
+    - name: "bounded_error_converse_fails"
+      informal: "The converse of the last statement fails. Take h = 1, J empty, g = 0 and λ_+ = λ_- = 2, and keep the diagonal e exactly when e = 0 or the exponent of 2 in |e| is even. Then μ_+ = μ_- = 2/3, both label counts are unbounded, every level-0 block has b = 2a, and Q_s(D) - (2/3) D is unbounded for each sign."
+    - name: "exact_criterion"
+      informal: "Let both label counts be unbounded, let λ_+, λ_- > 1, and let J be finite. For every g, the level-g blocks satisfy b = λ_s a + O(1) on both sides if and only if Γ is finite."
+    - name: "exact_criterion_upper"
+      informal: "For given h and λ_+, λ_- > 1 there is one constant C' such that, for every board with both label counts unbounded and Γ finite, every finite J and every g, all level-g blocks satisfy |b - λ_s a| ≤ C' (1 + g + |J| + Γ)."
+    - name: "exact_criterion_lower"
+      informal: "Let both label counts be unbounded, let λ_+, λ_- > 1, and let J be finite. If |b - λ_s a| ≤ K for all level-g blocks of both sides, for one g, then Γ ≤ 4K / (min(λ_+, λ_-) - 1) + h + 3."
+    - name: "exact_criterion_independent"
+      informal: "Let both label counts be unbounded and let λ_+, λ_- > 1. Whether the level-g blocks satisfy b = λ_s a + O(1) on both sides is the same for all g and all finite J."
+    - name: "sublinear_error_iff"
+      informal: "Let both label counts be unbounded, let λ_+, λ_- > 1, and let J be finite. For every g, Q_s(D) = μ_s D + o(D) holds for both signs if and only if the level-g blocks satisfy b = λ_s a + o(a) on both sides."
+    - name: "general_error_forward"
+      informal: "Let both label counts be unbounded and let λ_+, λ_- > 1. Let F be nondecreasing on the natural numbers with F ≥ 1, F(T) = o(T) and F(2T) = O(F(T)), and let J, finite or infinite, have M(T) = O(F(T)). If Q_s(D) = μ_s D + O(F(D)) for both signs, then for every g every row and every column contains a level-g block, and b = λ_s a + O(F(a)) on both sides."
+    - name: "general_error_converse"
+      informal: "Let the board, the slopes, F and J be as in the last statement, and let the sum of F(⌈T / Λ^m⌉) over the integers m ≥ 0 with Λ^m ≤ T be O(F(T)). If, for one g, every row and every column contains a level-g block and b = λ_s a + O(F(a)) on both sides, then Q_s(D) = μ_s D + O(F(D)) for both signs."
+    - name: "power_error_admissible"
+      informal: "For 0 < c < 1 the function F(T) = max(1, T)^c satisfies all conditions on F in the last two statements, and the condition on the sum for every Λ > 1."
+    - name: "general_error_converse_fails"
+      informal: "For F = 1 the reverse implication fails without the condition on the sum. On the board of bounded_error_converse_fails, with J empty, g = 0 and λ_+ = λ_- = 2, the function F = 1 satisfies the conditions of the forward implication, every row and every column contains a level-0 block, and b = λ_s a + O(1) on both sides, but Q_s(D) = μ_s D + O(1) fails for each sign."
+    - name: "full_board_slopes"
+      informal: "For λ_+, λ_- > 1, μ_+ = μ_- = h holds exactly when λ_+ = λ_- = λ, where λ = (1 + √(1 + 4h²)) / (2h). This λ is greater than 1, and with these slopes Δ(T) = 0 on the full board for all T."
+    - name: "full_board_bounded_iff"
+      informal: "Let f be a nondecreasing function from the natural numbers to themselves. On the full board, the cold positions stay within a bounded distance of the two lines y = λx and x = λy, with the λ of full_board_slopes, for every J with M ≤ f if and only if f is bounded."
+    - name: "full_board_slopes_iff"
+      informal: "Let f be a nondecreasing function from the natural numbers to themselves. On the full board, the slopes of the cold positions converge to the λ of full_board_slopes for every J with M ≤ f if and only if f(R) = o(R)."
+    - name: "full_board_bounded_violation"
+      informal: "If a nondecreasing f from the natural numbers to themselves is unbounded, then one symmetric J with M ≤ f has, for every g, positions of Grundy value g on the full board at unbounded distance from the two lines y = λx and x = λy, with the λ of full_board_slopes."
+    - name: "full_board_slopes_violation"
+      informal: "If a nondecreasing f from the natural numbers to themselves does not satisfy f(R) = o(R), then there is one symmetric J with M ≤ f such that, for every g, the slopes of the positions of Grundy value g on the full board do not converge to the λ of full_board_slopes."
+    - name: "level_formula_decidable"
+      informal: "One computable function takes k, a finite list J of pairs of positive integers, g, and a finite Boolean combination of linear inequalities in x and y with rational coefficients, written as a word. It decides whether the full board with h = 2^k has a position (x, y) of Grundy value g that satisfies the combination."
+    - name: "half_board_example"
+      informal: "Take h = 1 and keep the diagonal e exactly when e ≤ 0 or e is even. The slopes λ_+ = 1 + 2/√3 and λ_- = √3 are greater than 1 and give μ_+ = 1/2, μ_- = 1 and Δ(T) ≤ 1/2 for all T. Both label counts are unbounded."

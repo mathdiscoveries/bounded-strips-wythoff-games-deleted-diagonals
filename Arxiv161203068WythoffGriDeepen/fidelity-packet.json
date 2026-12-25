@@ -1,0 +1,836 @@
+{
+  "definitions": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.BlocksBounded",
+      "type": "{k : ℕ} →\n  Arxiv161203068WythoffGriDeepen.Board k →\n    Arxiv161203068WythoffGriDeepen.JumpSet → ℕ → (Arxiv161203068WythoffGriDeepen.Side → ℝ) → Prop",
+      "value": "fun {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k) (J : Arxiv161203068WythoffGriDeepen.JumpSet) (g : ℕ)\n    (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ) =>\n  ∃ (C : ℝ),\n    ∀ (s : Arxiv161203068WythoffGriDeepen.Side) (a b : ℕ),\n      Arxiv161203068WythoffGriDeepen.SideBlock L J g s a b → |↑b - lam s * ↑a| ≤ C",
+      "value_typed": "fun {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k) (J : Arxiv161203068WythoffGriDeepen.JumpSet) (g : ℕ)\n    (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ) =>\n  ∃ (C : ℝ),\n    ∀ (s : Arxiv161203068WythoffGriDeepen.Side) (a b : ℕ),\n      Arxiv161203068WythoffGriDeepen.SideBlock L J g s a b → |(↑b : ℝ) - lam s * (↑a : ℝ)| ≤ C"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.BlocksSublinear",
+      "type": "{k : ℕ} →\n  Arxiv161203068WythoffGriDeepen.Board k →\n    Arxiv161203068WythoffGriDeepen.JumpSet → ℕ → (Arxiv161203068WythoffGriDeepen.Side → ℝ) → Prop",
+      "value": "fun {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k) (J : Arxiv161203068WythoffGriDeepen.JumpSet) (g : ℕ)\n    (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ) =>\n  ∀ (ε : ℝ),\n    0 < ε →\n      ∃ (N : ℕ),\n        ∀ (s : Arxiv161203068WythoffGriDeepen.Side) (a b : ℕ),\n          N ≤ a → Arxiv161203068WythoffGriDeepen.SideBlock L J g s a b → |↑b - lam s * ↑a| ≤ ε * ↑a",
+      "value_typed": "fun {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k) (J : Arxiv161203068WythoffGriDeepen.JumpSet) (g : ℕ)\n    (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ) =>\n  ∀ (ε : ℝ),\n    0 < ε →\n      ∃ (N : ℕ),\n        ∀ (s : Arxiv161203068WythoffGriDeepen.Side) (a b : ℕ),\n          N ≤ a → Arxiv161203068WythoffGriDeepen.SideBlock L J g s a b → |(↑b : ℝ) - lam s * (↑a : ℝ)| ≤ ε * (↑a : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.BlocksWithin",
+      "type": "{k : ℕ} →\n  Arxiv161203068WythoffGriDeepen.Board k →\n    Arxiv161203068WythoffGriDeepen.JumpSet → ℕ → (Arxiv161203068WythoffGriDeepen.Side → ℝ) → (ℕ → ℝ) → Prop",
+      "value": "fun {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k) (J : Arxiv161203068WythoffGriDeepen.JumpSet) (g : ℕ)\n    (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ) (F : ℕ → ℝ) =>\n  ∃ (C : ℝ),\n    ∀ (s : Arxiv161203068WythoffGriDeepen.Side) (a b : ℕ),\n      Arxiv161203068WythoffGriDeepen.SideBlock L J g s a b → |↑b - lam s * ↑a| ≤ C * F a",
+      "value_typed": "fun {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k) (J : Arxiv161203068WythoffGriDeepen.JumpSet) (g : ℕ)\n    (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ) (F : ℕ → ℝ) =>\n  ∃ (C : ℝ),\n    ∀ (s : Arxiv161203068WythoffGriDeepen.Side) (a b : ℕ),\n      Arxiv161203068WythoffGriDeepen.SideBlock L J g s a b → |(↑b : ℝ) - lam s * (↑a : ℝ)| ≤ C * F a"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.Board",
+      "type": "ℕ → Type",
+      "value": "fun (k : ℕ) => ℤ → Finset (Fin (2 ^ k))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.IsErrorFunction",
+      "type": "(ℕ → ℝ) → Prop",
+      "value": "fun (F : ℕ → ℝ) =>\n  Monotone F ∧\n    (∀ (T : ℕ), 1 ≤ F T) ∧ (F =o[Filter.atTop] fun (T : ℕ) => ↑T) ∧ (fun (T : ℕ) => F (2 * T)) =O[Filter.atTop] F",
+      "value_typed": "fun (F : ℕ → ℝ) =>\n  Monotone F ∧\n    (∀ (T : ℕ), 1 ≤ F T) ∧ (F =o[Filter.atTop] fun (T : ℕ) => (↑T : ℝ)) ∧ (fun (T : ℕ) => F (2 * T)) =O[Filter.atTop] F"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.JumpSet",
+      "type": "Type",
+      "value": "Set (ℕ+ × ℕ+)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.JumpsBelow",
+      "type": "Arxiv161203068WythoffGriDeepen.JumpSet → (ℕ → ℕ) → Prop",
+      "value": "fun (J : Arxiv161203068WythoffGriDeepen.JumpSet) (f : ℕ → ℕ) =>\n  ∀ (R : ℕ), Arxiv161203068WythoffGriDeepen.jumpCount J ↑R ≤ f R",
+      "value_typed": "fun (J : Arxiv161203068WythoffGriDeepen.JumpSet) (f : ℕ → ℕ) =>\n  ∀ (R : ℕ), Arxiv161203068WythoffGriDeepen.jumpCount J (↑R : ℝ) ≤ f R"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.JumpsSymmetric",
+      "type": "Arxiv161203068WythoffGriDeepen.JumpSet → Prop",
+      "value": "fun (J : Arxiv161203068WythoffGriDeepen.JumpSet) => ∀ (u v : ℕ+), (u, v) ∈ J → (v, u) ∈ J"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.LabelsUnbounded",
+      "type": "{k : ℕ} → Arxiv161203068WythoffGriDeepen.Board k → Prop",
+      "value": "fun {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k) =>\n  ∀ (s : Arxiv161203068WythoffGriDeepen.Side),\n    Filter.Tendsto (Arxiv161203068WythoffGriDeepen.labelCount L s) Filter.atTop Filter.atTop"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.LevelBlock",
+      "type": "{k : ℕ} → Arxiv161203068WythoffGriDeepen.Board k → Arxiv161203068WythoffGriDeepen.JumpSet → ℕ → ℕ → ℕ → Prop",
+      "value": "fun {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k) (J : Arxiv161203068WythoffGriDeepen.JumpSet) (g i j : ℕ) =>\n  ∃ (r : ℕ) (t : ℕ),\n    r < 2 ^ k ∧ t < 2 ^ k ∧ Arxiv161203068WythoffGriDeepen.LevelPosition L J g (2 ^ k * i + r, 2 ^ k * j + t)"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.LevelPosition",
+      "type": "{k : ℕ} → Arxiv161203068WythoffGriDeepen.Board k → Arxiv161203068WythoffGriDeepen.JumpSet → ℕ → ℕ × ℕ → Prop",
+      "value": "fun {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k) (J : Arxiv161203068WythoffGriDeepen.JumpSet) (g : ℕ)\n    (p : ℕ × ℕ) =>\n  Arxiv161203068WythoffGriDeepen.Present L p ∧ Arxiv161203068WythoffGriDeepen.grundy L J p = g"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "a",
+              "type": "ℚ"
+            },
+            {
+              "binder": "explicit",
+              "name": "b",
+              "type": "ℚ"
+            },
+            {
+              "binder": "explicit",
+              "name": "c",
+              "type": "ℚ"
+            }
+          ],
+          "name": "Arxiv161203068WythoffGriDeepen.LinFormula.le",
+          "type": "ℚ → ℚ → ℚ → Arxiv161203068WythoffGriDeepen.LinFormula"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "a",
+              "type": "ℚ"
+            },
+            {
+              "binder": "explicit",
+              "name": "b",
+              "type": "ℚ"
+            },
+            {
+              "binder": "explicit",
+              "name": "c",
+              "type": "ℚ"
+            }
+          ],
+          "name": "Arxiv161203068WythoffGriDeepen.LinFormula.lt",
+          "type": "ℚ → ℚ → ℚ → Arxiv161203068WythoffGriDeepen.LinFormula"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "φ",
+              "type": "Arxiv161203068WythoffGriDeepen.LinFormula"
+            }
+          ],
+          "name": "Arxiv161203068WythoffGriDeepen.LinFormula.not",
+          "type": "Arxiv161203068WythoffGriDeepen.LinFormula → Arxiv161203068WythoffGriDeepen.LinFormula"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "φ",
+              "type": "Arxiv161203068WythoffGriDeepen.LinFormula"
+            },
+            {
+              "binder": "explicit",
+              "name": "ψ",
+              "type": "Arxiv161203068WythoffGriDeepen.LinFormula"
+            }
+          ],
+          "name": "Arxiv161203068WythoffGriDeepen.LinFormula.and",
+          "type": "Arxiv161203068WythoffGriDeepen.LinFormula →\n  Arxiv161203068WythoffGriDeepen.LinFormula → Arxiv161203068WythoffGriDeepen.LinFormula"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "φ",
+              "type": "Arxiv161203068WythoffGriDeepen.LinFormula"
+            },
+            {
+              "binder": "explicit",
+              "name": "ψ",
+              "type": "Arxiv161203068WythoffGriDeepen.LinFormula"
+            }
+          ],
+          "name": "Arxiv161203068WythoffGriDeepen.LinFormula.or",
+          "type": "Arxiv161203068WythoffGriDeepen.LinFormula →\n  Arxiv161203068WythoffGriDeepen.LinFormula → Arxiv161203068WythoffGriDeepen.LinFormula"
+        }
+      ],
+      "kind": "inductive",
+      "name": "Arxiv161203068WythoffGriDeepen.LinFormula",
+      "type": "Type"
+    },
+    {
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℚ"
+          ],
+          "name": "Arxiv161203068WythoffGriDeepen.LinFormula.Holds.eq_1",
+          "statement": "∀ (x x_1 : ℕ) (a b c : ℚ), (Arxiv161203068WythoffGriDeepen.LinFormula.le a b c).Holds x x_1 = (a * (↑x : ℚ) + b * (↑x_1 : ℚ) ≤ c)"
+        },
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℚ"
+          ],
+          "name": "Arxiv161203068WythoffGriDeepen.LinFormula.Holds.eq_2",
+          "statement": "∀ (x x_1 : ℕ) (a b c : ℚ), (Arxiv161203068WythoffGriDeepen.LinFormula.lt a b c).Holds x x_1 = (a * (↑x : ℚ) + b * (↑x_1 : ℚ) < c)"
+        },
+        {
+          "name": "Arxiv161203068WythoffGriDeepen.LinFormula.Holds.eq_3",
+          "statement": "∀ (x x_1 : ℕ) (φ : Arxiv161203068WythoffGriDeepen.LinFormula), φ.not.Holds x x_1 = ¬φ.Holds x x_1"
+        },
+        {
+          "name": "Arxiv161203068WythoffGriDeepen.LinFormula.Holds.eq_4",
+          "statement": "∀ (x x_1 : ℕ) (φ ψ : Arxiv161203068WythoffGriDeepen.LinFormula), (φ.and ψ).Holds x x_1 = (φ.Holds x x_1 ∧ ψ.Holds x x_1)"
+        },
+        {
+          "name": "Arxiv161203068WythoffGriDeepen.LinFormula.Holds.eq_5",
+          "statement": "∀ (x x_1 : ℕ) (φ ψ : Arxiv161203068WythoffGriDeepen.LinFormula), (φ.or ψ).Holds x x_1 = (φ.Holds x x_1 ∨ ψ.Holds x x_1)"
+        }
+      ],
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.LinFormula.Holds",
+      "type": "Arxiv161203068WythoffGriDeepen.LinFormula → ℕ → ℕ → Prop",
+      "value": "fun (x : Arxiv161203068WythoffGriDeepen.LinFormula) (x_1 x_2 : ℕ) =>\n  Arxiv161203068WythoffGriDeepen.LinFormula.brecOn (motive := fun (x : Arxiv161203068WythoffGriDeepen.LinFormula) =>\n    ℕ → ℕ → Prop) x Arxiv161203068WythoffGriDeepen.LinFormula.Holds._f x_1 x_2"
+    },
+    {
+      "equations": [
+        {
+          "name": "Arxiv161203068WythoffGriDeepen.LinFormula.word.eq_1",
+          "statement": "∀ (a b c : ℚ), (Arxiv161203068WythoffGriDeepen.LinFormula.le a b c).word = [Sum.inl (false, Arxiv161203068WythoffGriDeepen.ratCode a, Arxiv161203068WythoffGriDeepen.ratCode b, Arxiv161203068WythoffGriDeepen.ratCode c)]"
+        },
+        {
+          "name": "Arxiv161203068WythoffGriDeepen.LinFormula.word.eq_2",
+          "statement": "∀ (a b c : ℚ), (Arxiv161203068WythoffGriDeepen.LinFormula.lt a b c).word = [Sum.inl (true, Arxiv161203068WythoffGriDeepen.ratCode a, Arxiv161203068WythoffGriDeepen.ratCode b, Arxiv161203068WythoffGriDeepen.ratCode c)]"
+        },
+        {
+          "name": "Arxiv161203068WythoffGriDeepen.LinFormula.word.eq_3",
+          "statement": "∀ (φ : Arxiv161203068WythoffGriDeepen.LinFormula), φ.not.word = φ.word ++ [Sum.inr 0]"
+        },
+        {
+          "name": "Arxiv161203068WythoffGriDeepen.LinFormula.word.eq_4",
+          "statement": "∀ (φ ψ : Arxiv161203068WythoffGriDeepen.LinFormula), (φ.and ψ).word = φ.word ++ ψ.word ++ [Sum.inr 1]"
+        },
+        {
+          "name": "Arxiv161203068WythoffGriDeepen.LinFormula.word.eq_5",
+          "statement": "∀ (φ ψ : Arxiv161203068WythoffGriDeepen.LinFormula), (φ.or ψ).word = φ.word ++ ψ.word ++ [Sum.inr 2]"
+        }
+      ],
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.LinFormula.word",
+      "type": "Arxiv161203068WythoffGriDeepen.LinFormula → List Arxiv161203068WythoffGriDeepen.Token",
+      "value": "fun (x : Arxiv161203068WythoffGriDeepen.LinFormula) =>\n  Arxiv161203068WythoffGriDeepen.LinFormula.brecOn x Arxiv161203068WythoffGriDeepen.LinFormula.word._f"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.MeetsAllLines",
+      "type": "{k : ℕ} → Arxiv161203068WythoffGriDeepen.Board k → Arxiv161203068WythoffGriDeepen.JumpSet → ℕ → Prop",
+      "value": "fun {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k) (J : Arxiv161203068WythoffGriDeepen.JumpSet) (g : ℕ) =>\n  (∀ (i : ℕ), ∃ (j : ℕ), Arxiv161203068WythoffGriDeepen.LevelBlock L J g i j) ∧\n    ∀ (j : ℕ), ∃ (i : ℕ), Arxiv161203068WythoffGriDeepen.LevelBlock L J g i j"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.Move",
+      "type": "{k : ℕ} → Arxiv161203068WythoffGriDeepen.Board k → Arxiv161203068WythoffGriDeepen.JumpSet → ℕ × ℕ → ℕ × ℕ → Prop",
+      "value": "fun {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k) (J : Arxiv161203068WythoffGriDeepen.JumpSet) (p q : ℕ × ℕ) =>\n  Arxiv161203068WythoffGriDeepen.Present L q ∧\n    (q.1 < p.1 ∧ q.2 = p.2 ∨\n      q.1 = p.1 ∧ q.2 < p.2 ∨\n        (∃ (u : ℕ), 0 < u ∧ p.1 = q.1 + 2 ^ k * u ∧ p.2 = q.2 + 2 ^ k * u) ∨\n          ∃ w ∈ J, p.1 = q.1 + 2 ^ k * ↑w.1 ∧ p.2 = q.2 + 2 ^ k * ↑w.2)",
+      "value_typed": "fun {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k) (J : Arxiv161203068WythoffGriDeepen.JumpSet) (p q : ℕ × ℕ) =>\n  Arxiv161203068WythoffGriDeepen.Present L q ∧\n    (q.1 < p.1 ∧ q.2 = p.2 ∨\n      q.1 = p.1 ∧ q.2 < p.2 ∨\n        (∃ (u : ℕ), 0 < u ∧ p.1 = q.1 + 2 ^ k * u ∧ p.2 = q.2 + 2 ^ k * u) ∨\n          ∃ w ∈ J, p.1 = q.1 + 2 ^ k * (↑w.1 : ℕ) ∧ p.2 = q.2 + 2 ^ k * (↑w.2 : ℕ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.NearLines",
+      "type": "ℕ → Arxiv161203068WythoffGriDeepen.JumpSet → ℕ → ℝ → Prop",
+      "value": "fun (k : ℕ) (J : Arxiv161203068WythoffGriDeepen.JumpSet) (g : ℕ) (l : ℝ) =>\n  ∃ (C : ℝ),\n    ∀ (x y : ℕ),\n      Arxiv161203068WythoffGriDeepen.LevelPosition (Arxiv161203068WythoffGriDeepen.fullBoard k) J g (x, y) →\n        Arxiv161203068WythoffGriDeepen.lineDist l ↑x ↑y ≤ C",
+      "value_typed": "fun (k : ℕ) (J : Arxiv161203068WythoffGriDeepen.JumpSet) (g : ℕ) (l : ℝ) =>\n  ∃ (C : ℝ),\n    ∀ (x y : ℕ),\n      Arxiv161203068WythoffGriDeepen.LevelPosition (Arxiv161203068WythoffGriDeepen.fullBoard k) J g (x, y) →\n        Arxiv161203068WythoffGriDeepen.lineDist l (↑x : ℝ) (↑y : ℝ) ≤ C"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.Occupies",
+      "type": "{k : ℕ} →\n  Arxiv161203068WythoffGriDeepen.Board k → Arxiv161203068WythoffGriDeepen.JumpSet → ℕ → ℤ → Fin (2 ^ k) → ℕ → ℕ → Prop",
+      "value": "fun {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k) (J : Arxiv161203068WythoffGriDeepen.JumpSet) (g : ℕ) (e : ℤ)\n    (c : Fin (2 ^ k)) (i j : ℕ) =>\n  ↑j = ↑i + e ∧\n    ∃ (r : ℕ) (t : ℕ),\n      r < 2 ^ k ∧\n        t < 2 ^ k ∧ r ^^^ t = ↑c ∧ Arxiv161203068WythoffGriDeepen.LevelPosition L J g (2 ^ k * i + r, 2 ^ k * j + t)",
+      "value_typed": "fun {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k) (J : Arxiv161203068WythoffGriDeepen.JumpSet) (g : ℕ) (e : ℤ)\n    (c : Fin (2 ^ k)) (i j : ℕ) =>\n  (↑j : ℤ) = (↑i : ℤ) + e ∧\n    ∃ (r : ℕ) (t : ℕ),\n      r < 2 ^ k ∧\n        t < 2 ^ k ∧\n          r ^^^ t = (↑c : ℕ) ∧ Arxiv161203068WythoffGriDeepen.LevelPosition L J g (2 ^ k * i + r, 2 ^ k * j + t)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.Present",
+      "type": "{k : ℕ} → Arxiv161203068WythoffGriDeepen.Board k → ℕ × ℕ → Prop",
+      "value": "fun {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k) (p : ℕ × ℕ) =>\n  ∃ c ∈ L (↑(p.2 / 2 ^ k) - ↑(p.1 / 2 ^ k)), ↑c = p.1 % 2 ^ k ^^^ p.2 % 2 ^ k",
+      "value_typed": "fun {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k) (p : ℕ × ℕ) =>\n  ∃ c ∈ L ((↑(p.2 / 2 ^ k) : ℤ) - (↑(p.1 / 2 ^ k) : ℤ)), (↑c : ℕ) = p.1 % 2 ^ k ^^^ p.2 % 2 ^ k"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [],
+          "name": "Arxiv161203068WythoffGriDeepen.Side.plus",
+          "type": "Arxiv161203068WythoffGriDeepen.Side"
+        },
+        {
+          "arguments": [],
+          "name": "Arxiv161203068WythoffGriDeepen.Side.minus",
+          "type": "Arxiv161203068WythoffGriDeepen.Side"
+        }
+      ],
+      "kind": "inductive",
+      "name": "Arxiv161203068WythoffGriDeepen.Side",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.Side.opp",
+      "type": "Arxiv161203068WythoffGriDeepen.Side → Arxiv161203068WythoffGriDeepen.Side",
+      "value": "fun (x : Arxiv161203068WythoffGriDeepen.Side) =>\n  match x with\n  | Arxiv161203068WythoffGriDeepen.Side.plus => Arxiv161203068WythoffGriDeepen.Side.minus\n  | Arxiv161203068WythoffGriDeepen.Side.minus => Arxiv161203068WythoffGriDeepen.Side.plus"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.Side.signed",
+      "type": "Arxiv161203068WythoffGriDeepen.Side → ℕ → ℤ",
+      "value": "fun (x : Arxiv161203068WythoffGriDeepen.Side) (x_1 : ℕ) =>\n  match x, x_1 with\n  | Arxiv161203068WythoffGriDeepen.Side.plus, e => ↑e\n  | Arxiv161203068WythoffGriDeepen.Side.minus, e => -↑e",
+      "value_typed": "fun (x : Arxiv161203068WythoffGriDeepen.Side) (x_1 : ℕ) =>\n  match x, x_1 with\n  | Arxiv161203068WythoffGriDeepen.Side.plus, e => (↑e : ℤ)\n  | Arxiv161203068WythoffGriDeepen.Side.minus, e => -(↑e : ℤ)"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.SideBlock",
+      "type": "{k : ℕ} →\n  Arxiv161203068WythoffGriDeepen.Board k →\n    Arxiv161203068WythoffGriDeepen.JumpSet → ℕ → Arxiv161203068WythoffGriDeepen.Side → ℕ → ℕ → Prop",
+      "value": "fun {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k) (J : Arxiv161203068WythoffGriDeepen.JumpSet) (g : ℕ)\n    (x : Arxiv161203068WythoffGriDeepen.Side) (x_1 x_2 : ℕ) =>\n  match x, x_1, x_2 with\n  | Arxiv161203068WythoffGriDeepen.Side.plus, a, b => a ≤ b ∧ Arxiv161203068WythoffGriDeepen.LevelBlock L J g a b\n  | Arxiv161203068WythoffGriDeepen.Side.minus, a, b => a ≤ b ∧ Arxiv161203068WythoffGriDeepen.LevelBlock L J g b a"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.SlopesConverge",
+      "type": "ℕ → Arxiv161203068WythoffGriDeepen.JumpSet → ℕ → ℝ → Prop",
+      "value": "fun (k : ℕ) (J : Arxiv161203068WythoffGriDeepen.JumpSet) (g : ℕ) (l : ℝ) =>\n  ∀ (ε : ℝ),\n    0 < ε →\n      ∃ (N : ℕ),\n        ∀ (x y : ℕ),\n          0 < min x y →\n            N ≤ min x y →\n              Arxiv161203068WythoffGriDeepen.LevelPosition (Arxiv161203068WythoffGriDeepen.fullBoard k) J g (x, y) →\n                |↑(max x y) / ↑(min x y) - l| ≤ ε",
+      "value_typed": "fun (k : ℕ) (J : Arxiv161203068WythoffGriDeepen.JumpSet) (g : ℕ) (l : ℝ) =>\n  ∀ (ε : ℝ),\n    0 < ε →\n      ∃ (N : ℕ),\n        ∀ (x y : ℕ),\n          0 < min x y →\n            N ≤ min x y →\n              Arxiv161203068WythoffGriDeepen.LevelPosition (Arxiv161203068WythoffGriDeepen.fullBoard k) J g (x, y) →\n                |(↑(max x y) : ℝ) / (↑(min x y) : ℝ) - l| ≤ ε"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.SumCondition",
+      "type": "(ℕ → ℝ) → ℝ → Prop",
+      "value": "fun (F : ℕ → ℝ) (Lam : ℝ) => (fun (T : ℕ) => ∑ᶠ (m : ℕ) (_ : Lam ^ m ≤ ↑T), F ⌈↑T / Lam ^ m⌉₊) =O[Filter.atTop] F",
+      "value_typed": "fun (F : ℕ → ℝ) (Lam : ℝ) =>\n  (fun (T : ℕ) => ∑ᶠ (m : ℕ) (_ : Lam ^ m ≤ (↑T : ℝ)), F ⌈(↑T : ℝ) / Lam ^ m⌉₊) =O[Filter.atTop] F"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.Token",
+      "type": "Type",
+      "value": "Bool × (ℤ × ℕ) × (ℤ × ℕ) × ℤ × ℕ ⊕ Fin 3"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.alpha",
+      "type": "(Arxiv161203068WythoffGriDeepen.Side → ℝ) → Arxiv161203068WythoffGriDeepen.Side → ℝ",
+      "value": "fun (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ) (s : Arxiv161203068WythoffGriDeepen.Side) =>\n  (1 - 1 / lam s.opp) / (1 - 1 / (lam s * lam s.opp))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.countError",
+      "type": "{k : ℕ} →\n  Arxiv161203068WythoffGriDeepen.Board k →\n    (Arxiv161203068WythoffGriDeepen.Side → ℝ) → Arxiv161203068WythoffGriDeepen.Side → ℕ → ℝ",
+      "value": "fun {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ)\n    (s : Arxiv161203068WythoffGriDeepen.Side) (D : ℕ) =>\n  ↑(Arxiv161203068WythoffGriDeepen.labelCount L s ↑D) - Arxiv161203068WythoffGriDeepen.mu lam s * ↑D",
+      "value_typed": "fun {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ)\n    (s : Arxiv161203068WythoffGriDeepen.Side) (D : ℕ) =>\n  (↑(Arxiv161203068WythoffGriDeepen.labelCount L s (↑D : ℝ)) : ℝ) - Arxiv161203068WythoffGriDeepen.mu lam s * (↑D : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.discrepancy",
+      "type": "{k : ℕ} → Arxiv161203068WythoffGriDeepen.Board k → (Arxiv161203068WythoffGriDeepen.Side → ℝ) → ℕ → ℝ",
+      "value": "fun {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ) (T : ℕ) =>\n  ⨆ (q : Arxiv161203068WythoffGriDeepen.Side × Fin (T + 1)), |Arxiv161203068WythoffGriDeepen.countError L lam q.1 ↑q.2|",
+      "value_typed": "fun {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ) (T : ℕ) =>\n  ⨆ (q : Arxiv161203068WythoffGriDeepen.Side × Fin (T + 1)),\n    |Arxiv161203068WythoffGriDeepen.countError L lam q.1 (↑q.2 : ℕ)|"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.evenBoard",
+      "type": "Arxiv161203068WythoffGriDeepen.Board 0",
+      "value": "fun (e : ℤ) => if e = 0 ∨ Even (padicValNat 2 e.natAbs) then Finset.univ else ∅"
+    },
+    {
+      "equations": [
+        {
+          "name": "Arxiv161203068WythoffGriDeepen.forwardConst.eq_1",
+          "statement": "∀ (k : ℕ) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), Arxiv161203068WythoffGriDeepen.forwardConst k lam = (1 + 2 ^ k * (2 * 2 ^ k + 1) * (2 * 2 ^ k + 3) + 2 ^ k + 1) * (2 * min (lam Arxiv161203068WythoffGriDeepen.Side.plus) (lam Arxiv161203068WythoffGriDeepen.Side.minus) - 1) / ((min (lam Arxiv161203068WythoffGriDeepen.Side.plus) (lam Arxiv161203068WythoffGriDeepen.Side.minus) - 1) * min (Arxiv161203068WythoffGriDeepen.mu lam Arxiv161203068WythoffGriDeepen.Side.plus) (Arxiv161203068WythoffGriDeepen.mu lam Arxiv161203068WythoffGriDeepen.Side.minus))"
+        }
+      ],
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.forwardConst",
+      "type": "ℕ → (Arxiv161203068WythoffGriDeepen.Side → ℝ) → ℝ",
+      "value": "fun (k : ℕ) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ) =>\n  (1 + 2 ^ k * (2 * 2 ^ k + 1) * (2 * 2 ^ k + 3) + 2 ^ k + 1) *\n      (2 * min (lam Arxiv161203068WythoffGriDeepen.Side.plus) (lam Arxiv161203068WythoffGriDeepen.Side.minus) - 1) /\n    ((min (lam Arxiv161203068WythoffGriDeepen.Side.plus) (lam Arxiv161203068WythoffGriDeepen.Side.minus) - 1) *\n      min (Arxiv161203068WythoffGriDeepen.mu lam Arxiv161203068WythoffGriDeepen.Side.plus)\n        (Arxiv161203068WythoffGriDeepen.mu lam Arxiv161203068WythoffGriDeepen.Side.minus))"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.fullBoard",
+      "type": "(k : ℕ) → Arxiv161203068WythoffGriDeepen.Board k",
+      "value": "fun (k : ℕ) (x : ℤ) => Finset.univ"
+    },
+    {
+      "equations": [
+        {
+          "name": "Arxiv161203068WythoffGriDeepen.fullSlope.eq_1",
+          "statement": "∀ (k : ℕ), Arxiv161203068WythoffGriDeepen.fullSlope k = (1 + √(1 + 4 * (2 ^ k) ^ 2)) / (2 * 2 ^ k)"
+        }
+      ],
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.fullSlope",
+      "type": "ℕ → ℝ",
+      "value": "fun (k : ℕ) => (1 + √(1 + 4 * (2 ^ k) ^ 2)) / (2 * 2 ^ k)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.gamma",
+      "type": "{k : ℕ} → Arxiv161203068WythoffGriDeepen.Board k → (Arxiv161203068WythoffGriDeepen.Side → ℝ) → ENNReal",
+      "value": "fun {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ) =>\n  ⨆ (s : Arxiv161203068WythoffGriDeepen.Side),\n    ⨆ (t : ℝ),\n      ⨆ (_ : 0 ≤ t),\n        ENNReal.ofReal\n          |↑(Arxiv161203068WythoffGriDeepen.labelCount L s ((lam s - 1) * t)) +\n                ↑(Arxiv161203068WythoffGriDeepen.labelCount L s.opp ((1 - 1 / lam s.opp) * t)) -\n              t|",
+      "value_typed": "fun {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ) =>\n  ⨆ (s : Arxiv161203068WythoffGriDeepen.Side),\n    ⨆ (t : ℝ),\n      ⨆ (_ : 0 ≤ t),\n        ENNReal.ofReal\n          |(↑(Arxiv161203068WythoffGriDeepen.labelCount L s ((lam s - 1) * t)) : ℝ) +\n                (↑(Arxiv161203068WythoffGriDeepen.labelCount L s.opp ((1 - 1 / lam s.opp) * t)) : ℝ) -\n              t|"
+    },
+    {
+      "equations": [
+        {
+          "name": "Arxiv161203068WythoffGriDeepen.grundy.eq_1",
+          "statement": "∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k) (J : Arxiv161203068WythoffGriDeepen.JumpSet) (p : ℕ × ℕ), Arxiv161203068WythoffGriDeepen.grundy L J p = Arxiv161203068WythoffGriDeepen.mex {n : ℕ | ∃ (q : ℕ × ℕ) (_ : Arxiv161203068WythoffGriDeepen.Move L J p q), Arxiv161203068WythoffGriDeepen.grundy L J q = n}"
+        }
+      ],
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.grundy",
+      "type": "{k : ℕ} → Arxiv161203068WythoffGriDeepen.Board k → Arxiv161203068WythoffGriDeepen.JumpSet → ℕ × ℕ → ℕ",
+      "value": "fun {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k) (J : Arxiv161203068WythoffGriDeepen.JumpSet) =>\n  WellFounded.Nat.fix (fun (x : ℕ × ℕ) => x.1 + x.2)\n    fun (p : ℕ × ℕ) (a : (y : ℕ × ℕ) → InvImage (fun (x1 x2 : ℕ) => x1 < x2) (fun (x : ℕ × ℕ) => x.1 + x.2) y p → ℕ) =>\n    Arxiv161203068WythoffGriDeepen.mex\n      {n : ℕ | ∃ (q : ℕ × ℕ) (_hm : Arxiv161203068WythoffGriDeepen.Move L J p q), a q ⋯ = n}"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.halfBoard",
+      "type": "Arxiv161203068WythoffGriDeepen.Board 0",
+      "value": "fun (e : ℤ) => if e ≤ 0 ∨ Even e then Finset.univ else ∅"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.halfSlopes",
+      "type": "Arxiv161203068WythoffGriDeepen.Side → ℝ",
+      "value": "fun (x : Arxiv161203068WythoffGriDeepen.Side) =>\n  match x with\n  | Arxiv161203068WythoffGriDeepen.Side.plus => 1 + 2 / √3\n  | Arxiv161203068WythoffGriDeepen.Side.minus => √3"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.jumpCount",
+      "type": "Arxiv161203068WythoffGriDeepen.JumpSet → ℝ → ℕ",
+      "value": "fun (J : Arxiv161203068WythoffGriDeepen.JumpSet) (R : ℝ) => {w : ℕ+ × ℕ+ | w ∈ J ∧ max ↑↑w.1 ↑↑w.2 ≤ R}.ncard",
+      "value_typed": "fun (J : Arxiv161203068WythoffGriDeepen.JumpSet) (R : ℝ) =>\n  {w : ℕ+ × ℕ+ | w ∈ J ∧ max (↑(↑w.1 : ℕ) : ℝ) (↑(↑w.2 : ℕ) : ℝ) ≤ R}.ncard"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.labelCount",
+      "type": "{k : ℕ} → Arxiv161203068WythoffGriDeepen.Board k → Arxiv161203068WythoffGriDeepen.Side → ℝ → ℕ",
+      "value": "fun {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k) (s : Arxiv161203068WythoffGriDeepen.Side) (x : ℝ) =>\n  ∑ e ∈ Finset.range ⌈x⌉₊, (L (s.signed e)).card"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.lineDist",
+      "type": "ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (l x y : ℝ) => min |y - l * x| |x - l * y| / √(1 + l ^ 2)"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.mex",
+      "type": "Set ℕ → ℕ",
+      "value": "fun (S : Set ℕ) => sInf Sᶜ"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.mu",
+      "type": "(Arxiv161203068WythoffGriDeepen.Side → ℝ) → Arxiv161203068WythoffGriDeepen.Side → ℝ",
+      "value": "fun (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ) (s : Arxiv161203068WythoffGriDeepen.Side) =>\n  Arxiv161203068WythoffGriDeepen.alpha lam s / (lam s - 1)"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.ratCode",
+      "type": "ℚ → ℤ × ℕ",
+      "value": "fun (q : ℚ) => (q.num, q.den)"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv161203068WythoffGriDeepen.slopeProduct",
+      "type": "(Arxiv161203068WythoffGriDeepen.Side → ℝ) → ℝ",
+      "value": "fun (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ) =>\n  lam Arxiv161203068WythoffGriDeepen.Side.plus * lam Arxiv161203068WythoffGriDeepen.Side.minus"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "Arxiv161203068WythoffGriDeepen.Present",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv161203068WythoffGriDeepen.Present",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "Arxiv161203068WythoffGriDeepen.SlopesConverge",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv161203068WythoffGriDeepen.SumCondition",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv161203068WythoffGriDeepen.alpha",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv161203068WythoffGriDeepen.bounded_error_converse_fails",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv161203068WythoffGriDeepen.discrepancy",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "Arxiv161203068WythoffGriDeepen.exact_criterion_lower",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv161203068WythoffGriDeepen.exact_criterion_upper",
+      "details": [
+        "ENNReal.toReal",
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "Arxiv161203068WythoffGriDeepen.forwardConst",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv161203068WythoffGriDeepen.fullSlope",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv161203068WythoffGriDeepen.fullSlope",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "Arxiv161203068WythoffGriDeepen.gamma",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv161203068WythoffGriDeepen.gamma",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "Arxiv161203068WythoffGriDeepen.halfSlopes",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv161203068WythoffGriDeepen.halfSlopes",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "Arxiv161203068WythoffGriDeepen.half_board_example",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv161203068WythoffGriDeepen.jumpCount",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "Arxiv161203068WythoffGriDeepen.lineDist",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv161203068WythoffGriDeepen.lineDist",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "Arxiv161203068WythoffGriDeepen.mex",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "Arxiv161203068WythoffGriDeepen.mu",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv161203068WythoffGriDeepen.wythoff_strip_theorem",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv161203068WythoffGriDeepen.wythoff_strip_theorem",
+      "details": [
+        "ENNReal.toReal",
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "Arxiv161203068WythoffGriDeepen.bounded_error_converse_fails",
+      "statement": "(∀ (s : Arxiv161203068WythoffGriDeepen.Side), Arxiv161203068WythoffGriDeepen.mu (fun (x : Arxiv161203068WythoffGriDeepen.Side) => 2) s = 2 / 3) ∧ Arxiv161203068WythoffGriDeepen.LabelsUnbounded Arxiv161203068WythoffGriDeepen.evenBoard ∧ (∀ (s : Arxiv161203068WythoffGriDeepen.Side) (a b : ℕ), Arxiv161203068WythoffGriDeepen.SideBlock Arxiv161203068WythoffGriDeepen.evenBoard ∅ 0 s a b → b = 2 * a) ∧ ∀ (s : Arxiv161203068WythoffGriDeepen.Side) (C : ℝ), ∃ (D : ℕ), C < |↑(Arxiv161203068WythoffGriDeepen.labelCount Arxiv161203068WythoffGriDeepen.evenBoard s ↑D) - 2 / 3 * ↑D|",
+      "statement_sha256": "dd822a612cae72c32d68e2d2bbf50d08e65704d499492eedeefff16da5c4d9b6",
+      "statement_typed": "(∀ (s : Arxiv161203068WythoffGriDeepen.Side), Arxiv161203068WythoffGriDeepen.mu (fun (x : Arxiv161203068WythoffGriDeepen.Side) => 2) s = 2 / 3) ∧ Arxiv161203068WythoffGriDeepen.LabelsUnbounded Arxiv161203068WythoffGriDeepen.evenBoard ∧ (∀ (s : Arxiv161203068WythoffGriDeepen.Side) (a b : ℕ), Arxiv161203068WythoffGriDeepen.SideBlock Arxiv161203068WythoffGriDeepen.evenBoard ∅ 0 s a b → b = 2 * a) ∧ ∀ (s : Arxiv161203068WythoffGriDeepen.Side) (C : ℝ), ∃ (D : ℕ), C < |(↑(Arxiv161203068WythoffGriDeepen.labelCount Arxiv161203068WythoffGriDeepen.evenBoard s (↑D : ℝ)) : ℝ) - 2 / 3 * (↑D : ℝ)|"
+    },
+    {
+      "name": "Arxiv161203068WythoffGriDeepen.bounded_error_forward",
+      "statement": "∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Set.Finite J → ∀ (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∀ (g : ℕ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), Arxiv161203068WythoffGriDeepen.countError L lam s =O[Filter.atTop] fun (x : ℕ) => 1) → Arxiv161203068WythoffGriDeepen.BlocksBounded L J g lam",
+      "statement_sha256": "060f0447ca75fadc00c7c39f218d9f1f77aaaa0267d1314bd9817c67c68f2f40"
+    },
+    {
+      "name": "Arxiv161203068WythoffGriDeepen.exact_criterion",
+      "statement": "∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Set.Finite J → ∀ (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∀ (g : ℕ), Arxiv161203068WythoffGriDeepen.BlocksBounded L J g lam ↔ Arxiv161203068WythoffGriDeepen.gamma L lam < ⊤",
+      "statement_sha256": "035b165f3cff49563d088612681851049f05b57134b879707040f96f24e77f3a"
+    },
+    {
+      "name": "Arxiv161203068WythoffGriDeepen.exact_criterion_independent",
+      "statement": "∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∀ (J J' : Arxiv161203068WythoffGriDeepen.JumpSet), Set.Finite J → Set.Finite J' → ∀ (g g' : ℕ), Arxiv161203068WythoffGriDeepen.BlocksBounded L J g lam ↔ Arxiv161203068WythoffGriDeepen.BlocksBounded L J' g' lam",
+      "statement_sha256": "9211d3b6c0f2fc33e4812e90b1b1f870163b7bf5925bc31132eae54efdbc6440"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "Arxiv161203068WythoffGriDeepen.exact_criterion_lower",
+      "statement": "∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Set.Finite J → ∀ (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∀ (g : ℕ) (K₀ : ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side) (a b : ℕ), Arxiv161203068WythoffGriDeepen.SideBlock L J g s a b → |↑b - lam s * ↑a| ≤ K₀) → Arxiv161203068WythoffGriDeepen.gamma L lam ≤ ENNReal.ofReal (4 * K₀ / (min (lam Arxiv161203068WythoffGriDeepen.Side.plus) (lam Arxiv161203068WythoffGriDeepen.Side.minus) - 1) + 2 ^ k + 3)",
+      "statement_sha256": "fd855f4e7035735a42803440af35bd420fd25b154a9a01a289f0275a5808d810",
+      "statement_typed": "∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Set.Finite J → ∀ (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∀ (g : ℕ) (K₀ : ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side) (a b : ℕ), Arxiv161203068WythoffGriDeepen.SideBlock L J g s a b → |(↑b : ℝ) - lam s * (↑a : ℝ)| ≤ K₀) → Arxiv161203068WythoffGriDeepen.gamma L lam ≤ ENNReal.ofReal (4 * K₀ / (min (lam Arxiv161203068WythoffGriDeepen.Side.plus) (lam Arxiv161203068WythoffGriDeepen.Side.minus) - 1) + 2 ^ k + 3)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "Arxiv161203068WythoffGriDeepen.exact_criterion_upper",
+      "statement": "∀ (k : ℕ) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∃ (C' : ℝ), ∀ (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → Arxiv161203068WythoffGriDeepen.gamma L lam < ⊤ → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Set.Finite J → ∀ (g : ℕ) (s : Arxiv161203068WythoffGriDeepen.Side) (a b : ℕ), Arxiv161203068WythoffGriDeepen.SideBlock L J g s a b → |↑b - lam s * ↑a| ≤ C' * (1 + ↑g + ↑(Set.ncard J) + (Arxiv161203068WythoffGriDeepen.gamma L lam).toReal)",
+      "statement_sha256": "aae955b3861e2613ec101566e1a333e942b81d1ccba3e95fd61a51966fffddec",
+      "statement_typed": "∀ (k : ℕ) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∃ (C' : ℝ), ∀ (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → Arxiv161203068WythoffGriDeepen.gamma L lam < ⊤ → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Set.Finite J → ∀ (g : ℕ) (s : Arxiv161203068WythoffGriDeepen.Side) (a b : ℕ), Arxiv161203068WythoffGriDeepen.SideBlock L J g s a b → |(↑b : ℝ) - lam s * (↑a : ℝ)| ≤ C' * (1 + (↑g : ℝ) + (↑(Set.ncard J) : ℝ) + (Arxiv161203068WythoffGriDeepen.gamma L lam).toReal)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "Arxiv161203068WythoffGriDeepen.forward_estimate",
+      "statement": "∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∀ (g : ℕ) (s : Arxiv161203068WythoffGriDeepen.Side) (a b : ℕ), Arxiv161203068WythoffGriDeepen.SideBlock L J g s a b → |↑b - lam s * ↑a| ≤ Arxiv161203068WythoffGriDeepen.forwardConst k lam * (1 + ↑g + ↑(Arxiv161203068WythoffGriDeepen.jumpCount J ↑b) + Arxiv161203068WythoffGriDeepen.discrepancy L lam b)",
+      "statement_sha256": "ba8b16cdb6d9d1536d28624b205fcb84acc20d4e810b5fef0fc60f196671d151",
+      "statement_typed": "∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∀ (g : ℕ) (s : Arxiv161203068WythoffGriDeepen.Side) (a b : ℕ), Arxiv161203068WythoffGriDeepen.SideBlock L J g s a b → |(↑b : ℝ) - lam s * (↑a : ℝ)| ≤ Arxiv161203068WythoffGriDeepen.forwardConst k lam * (1 + (↑g : ℝ) + (↑(Arxiv161203068WythoffGriDeepen.jumpCount J (↑b : ℝ)) : ℝ) + Arxiv161203068WythoffGriDeepen.discrepancy L lam b)"
+    },
+    {
+      "name": "Arxiv161203068WythoffGriDeepen.full_board_bounded_iff",
+      "statement": "∀ (k : ℕ) (f : ℕ → ℕ), Monotone f → ((∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Arxiv161203068WythoffGriDeepen.JumpsBelow J f → Arxiv161203068WythoffGriDeepen.NearLines k J 0 (Arxiv161203068WythoffGriDeepen.fullSlope k)) ↔ ∃ (K : ℕ), ∀ (R : ℕ), f R ≤ K)",
+      "statement_sha256": "019fb273ba6308d6edb42b0755bc3d4edbff8955ac1ec94bba419d2c559839ce"
+    },
+    {
+      "name": "Arxiv161203068WythoffGriDeepen.full_board_bounded_violation",
+      "statement": "∀ (k : ℕ) (f : ℕ → ℕ), Monotone f → (¬∃ (K : ℕ), ∀ (R : ℕ), f R ≤ K) → ∃ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Arxiv161203068WythoffGriDeepen.JumpsSymmetric J ∧ Arxiv161203068WythoffGriDeepen.JumpsBelow J f ∧ ∀ (g : ℕ), ¬Arxiv161203068WythoffGriDeepen.NearLines k J g (Arxiv161203068WythoffGriDeepen.fullSlope k)",
+      "statement_sha256": "3325b4fcc28a6410dcb2e9cbb3ae966f51c53ba836bdfbf875d1d97456f26792"
+    },
+    {
+      "name": "Arxiv161203068WythoffGriDeepen.full_board_slopes",
+      "statement": "∀ (k : ℕ), (∀ (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ((∀ (s : Arxiv161203068WythoffGriDeepen.Side), Arxiv161203068WythoffGriDeepen.mu lam s = 2 ^ k) ↔ ∀ (s : Arxiv161203068WythoffGriDeepen.Side), lam s = Arxiv161203068WythoffGriDeepen.fullSlope k)) ∧ 1 < Arxiv161203068WythoffGriDeepen.fullSlope k ∧ ∀ (T : ℕ), Arxiv161203068WythoffGriDeepen.discrepancy (Arxiv161203068WythoffGriDeepen.fullBoard k) (fun (x : Arxiv161203068WythoffGriDeepen.Side) => Arxiv161203068WythoffGriDeepen.fullSlope k) T = 0",
+      "statement_sha256": "c02ac541e901d397abc457707e6866295b342c056250ba2b9a3523f1724d542a"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "Arxiv161203068WythoffGriDeepen.full_board_slopes_iff",
+      "statement": "∀ (k : ℕ) (f : ℕ → ℕ), Monotone f → ((∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Arxiv161203068WythoffGriDeepen.JumpsBelow J f → Arxiv161203068WythoffGriDeepen.SlopesConverge k J 0 (Arxiv161203068WythoffGriDeepen.fullSlope k)) ↔ (fun (R : ℕ) => ↑(f R)) =o[Filter.atTop] fun (R : ℕ) => ↑R)",
+      "statement_sha256": "7d436d9f6945ac582785783a78f31a5a0572f66bc24f839826c0a676306da14d",
+      "statement_typed": "∀ (k : ℕ) (f : ℕ → ℕ), Monotone f → ((∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Arxiv161203068WythoffGriDeepen.JumpsBelow J f → Arxiv161203068WythoffGriDeepen.SlopesConverge k J 0 (Arxiv161203068WythoffGriDeepen.fullSlope k)) ↔ (fun (R : ℕ) => (↑(f R) : ℝ)) =o[Filter.atTop] fun (R : ℕ) => (↑R : ℝ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "Arxiv161203068WythoffGriDeepen.full_board_slopes_violation",
+      "statement": "∀ (k : ℕ) (f : ℕ → ℕ), Monotone f → (¬(fun (R : ℕ) => ↑(f R)) =o[Filter.atTop] fun (R : ℕ) => ↑R) → ∃ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Arxiv161203068WythoffGriDeepen.JumpsSymmetric J ∧ Arxiv161203068WythoffGriDeepen.JumpsBelow J f ∧ ∀ (g : ℕ), ¬Arxiv161203068WythoffGriDeepen.SlopesConverge k J g (Arxiv161203068WythoffGriDeepen.fullSlope k)",
+      "statement_sha256": "0cc436216599fe01a93a1d42fd789dddbf2689648e9e9a271563c978bc89269b",
+      "statement_typed": "∀ (k : ℕ) (f : ℕ → ℕ), Monotone f → (¬(fun (R : ℕ) => (↑(f R) : ℝ)) =o[Filter.atTop] fun (R : ℕ) => (↑R : ℝ)) → ∃ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Arxiv161203068WythoffGriDeepen.JumpsSymmetric J ∧ Arxiv161203068WythoffGriDeepen.JumpsBelow J f ∧ ∀ (g : ℕ), ¬Arxiv161203068WythoffGriDeepen.SlopesConverge k J g (Arxiv161203068WythoffGriDeepen.fullSlope k)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "Arxiv161203068WythoffGriDeepen.general_error_converse",
+      "statement": "∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∀ (g : ℕ) (F : ℕ → ℝ), Arxiv161203068WythoffGriDeepen.IsErrorFunction F → Arxiv161203068WythoffGriDeepen.SumCondition F (Arxiv161203068WythoffGriDeepen.slopeProduct lam) → (fun (T : ℕ) => ↑(Arxiv161203068WythoffGriDeepen.jumpCount J ↑T)) =O[Filter.atTop] F → Arxiv161203068WythoffGriDeepen.MeetsAllLines L J g → Arxiv161203068WythoffGriDeepen.BlocksWithin L J g lam F → ∀ (s : Arxiv161203068WythoffGriDeepen.Side), Arxiv161203068WythoffGriDeepen.countError L lam s =O[Filter.atTop] F",
+      "statement_sha256": "6323191775333fb80fdf0268cf62b74eed536330d24ef82e8be900ee1a9199bf",
+      "statement_typed": "∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∀ (g : ℕ) (F : ℕ → ℝ), Arxiv161203068WythoffGriDeepen.IsErrorFunction F → Arxiv161203068WythoffGriDeepen.SumCondition F (Arxiv161203068WythoffGriDeepen.slopeProduct lam) → (fun (T : ℕ) => (↑(Arxiv161203068WythoffGriDeepen.jumpCount J (↑T : ℝ)) : ℝ)) =O[Filter.atTop] F → Arxiv161203068WythoffGriDeepen.MeetsAllLines L J g → Arxiv161203068WythoffGriDeepen.BlocksWithin L J g lam F → ∀ (s : Arxiv161203068WythoffGriDeepen.Side), Arxiv161203068WythoffGriDeepen.countError L lam s =O[Filter.atTop] F"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "Arxiv161203068WythoffGriDeepen.general_error_converse_fails",
+      "statement": "(Arxiv161203068WythoffGriDeepen.IsErrorFunction fun (x : ℕ) => 1) ∧ Arxiv161203068WythoffGriDeepen.LabelsUnbounded Arxiv161203068WythoffGriDeepen.evenBoard ∧ ((fun (T : ℕ) => ↑(Arxiv161203068WythoffGriDeepen.jumpCount ∅ ↑T)) =O[Filter.atTop] fun (x : ℕ) => 1) ∧ Arxiv161203068WythoffGriDeepen.MeetsAllLines Arxiv161203068WythoffGriDeepen.evenBoard ∅ 0 ∧ (Arxiv161203068WythoffGriDeepen.BlocksWithin Arxiv161203068WythoffGriDeepen.evenBoard ∅ 0 (fun (x : Arxiv161203068WythoffGriDeepen.Side) => 2) fun (x : ℕ) => 1) ∧ ∀ (s : Arxiv161203068WythoffGriDeepen.Side), ¬Arxiv161203068WythoffGriDeepen.countError Arxiv161203068WythoffGriDeepen.evenBoard (fun (x : Arxiv161203068WythoffGriDeepen.Side) => 2) s =O[Filter.atTop] fun (x : ℕ) => 1",
+      "statement_sha256": "a11628ff7b72cc13126b50b892fa7241a5e3ba6bf8d31c94f87ca5cfdb324b9b",
+      "statement_typed": "(Arxiv161203068WythoffGriDeepen.IsErrorFunction fun (x : ℕ) => 1) ∧ Arxiv161203068WythoffGriDeepen.LabelsUnbounded Arxiv161203068WythoffGriDeepen.evenBoard ∧ ((fun (T : ℕ) => (↑(Arxiv161203068WythoffGriDeepen.jumpCount ∅ (↑T : ℝ)) : ℝ)) =O[Filter.atTop] fun (x : ℕ) => 1) ∧ Arxiv161203068WythoffGriDeepen.MeetsAllLines Arxiv161203068WythoffGriDeepen.evenBoard ∅ 0 ∧ (Arxiv161203068WythoffGriDeepen.BlocksWithin Arxiv161203068WythoffGriDeepen.evenBoard ∅ 0 (fun (x : Arxiv161203068WythoffGriDeepen.Side) => 2) fun (x : ℕ) => 1) ∧ ∀ (s : Arxiv161203068WythoffGriDeepen.Side), ¬Arxiv161203068WythoffGriDeepen.countError Arxiv161203068WythoffGriDeepen.evenBoard (fun (x : Arxiv161203068WythoffGriDeepen.Side) => 2) s =O[Filter.atTop] fun (x : ℕ) => 1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "Arxiv161203068WythoffGriDeepen.general_error_forward",
+      "statement": "∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∀ (g : ℕ) (F : ℕ → ℝ), Arxiv161203068WythoffGriDeepen.IsErrorFunction F → (fun (T : ℕ) => ↑(Arxiv161203068WythoffGriDeepen.jumpCount J ↑T)) =O[Filter.atTop] F → (∀ (s : Arxiv161203068WythoffGriDeepen.Side), Arxiv161203068WythoffGriDeepen.countError L lam s =O[Filter.atTop] F) → Arxiv161203068WythoffGriDeepen.MeetsAllLines L J g ∧ Arxiv161203068WythoffGriDeepen.BlocksWithin L J g lam F",
+      "statement_sha256": "e5d38b47bb841facab56ca4cac4fbcd79fb2d811a7507f3f324fc2bc89d86127",
+      "statement_typed": "∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∀ (g : ℕ) (F : ℕ → ℝ), Arxiv161203068WythoffGriDeepen.IsErrorFunction F → (fun (T : ℕ) => (↑(Arxiv161203068WythoffGriDeepen.jumpCount J (↑T : ℝ)) : ℝ)) =O[Filter.atTop] F → (∀ (s : Arxiv161203068WythoffGriDeepen.Side), Arxiv161203068WythoffGriDeepen.countError L lam s =O[Filter.atTop] F) → Arxiv161203068WythoffGriDeepen.MeetsAllLines L J g ∧ Arxiv161203068WythoffGriDeepen.BlocksWithin L J g lam F"
+    },
+    {
+      "name": "Arxiv161203068WythoffGriDeepen.half_board_example",
+      "statement": "(∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < Arxiv161203068WythoffGriDeepen.halfSlopes s) ∧ Arxiv161203068WythoffGriDeepen.LabelsUnbounded Arxiv161203068WythoffGriDeepen.halfBoard ∧ Arxiv161203068WythoffGriDeepen.mu Arxiv161203068WythoffGriDeepen.halfSlopes Arxiv161203068WythoffGriDeepen.Side.plus = 1 / 2 ∧ Arxiv161203068WythoffGriDeepen.mu Arxiv161203068WythoffGriDeepen.halfSlopes Arxiv161203068WythoffGriDeepen.Side.minus = 1 ∧ ∀ (T : ℕ), Arxiv161203068WythoffGriDeepen.discrepancy Arxiv161203068WythoffGriDeepen.halfBoard Arxiv161203068WythoffGriDeepen.halfSlopes T ≤ 1 / 2",
+      "statement_sha256": "4e511a192d6db8a3abb78fa50b0635194a245709d6480c6cac417c41524b6032"
+    },
+    {
+      "name": "Arxiv161203068WythoffGriDeepen.level_formula_decidable",
+      "statement": "∃ (decide : ℕ × List (ℕ+ × ℕ+) × ℕ × List Arxiv161203068WythoffGriDeepen.Token → Bool), Computable decide ∧ ∀ (k : ℕ) (J : List (ℕ+ × ℕ+)) (g : ℕ) (φ : Arxiv161203068WythoffGriDeepen.LinFormula), decide (k, J, g, φ.word) = true ↔ ∃ (x : ℕ) (y : ℕ), Arxiv161203068WythoffGriDeepen.LevelPosition (Arxiv161203068WythoffGriDeepen.fullBoard k) {w : ℕ+ × ℕ+ | w ∈ J} g (x, y) ∧ φ.Holds x y",
+      "statement_sha256": "fc3d2ab2628cce78b30145fe58a4ddaa1393dfcef0c5a81e63ac4c46136f61a9"
+    },
+    {
+      "name": "Arxiv161203068WythoffGriDeepen.occupancy",
+      "statement": "∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Set.Finite J → ∀ (g : ℕ) (e : ℤ), ∀ c ∈ L e, ∃! B : ℕ × ℕ, Arxiv161203068WythoffGriDeepen.Occupies L J g e c B.1 B.2",
+      "statement_sha256": "68932352dd5d5b8a326b6c2ac6f42dd9d3e28042d5cd6eb9fb4be1b618b80331"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "Arxiv161203068WythoffGriDeepen.power_error_admissible",
+      "statement": "∀ (c : ℝ), 0 < c → c < 1 → ∀ (Lam : ℝ), 1 < Lam → (Arxiv161203068WythoffGriDeepen.IsErrorFunction fun (T : ℕ) => max 1 ↑T ^ c) ∧ Arxiv161203068WythoffGriDeepen.SumCondition (fun (T : ℕ) => max 1 ↑T ^ c) Lam",
+      "statement_sha256": "29b5ee9c0b9e2f850cf8f1f18781b24363e22b9b4cda86e8774ab0851dc7ce02",
+      "statement_typed": "∀ (c : ℝ), 0 < c → c < 1 → ∀ (Lam : ℝ), 1 < Lam → (Arxiv161203068WythoffGriDeepen.IsErrorFunction fun (T : ℕ) => max 1 (↑T : ℝ) ^ c) ∧ Arxiv161203068WythoffGriDeepen.SumCondition (fun (T : ℕ) => max 1 (↑T : ℝ) ^ c) Lam"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "Arxiv161203068WythoffGriDeepen.sublinear_error_iff",
+      "statement": "∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Set.Finite J → ∀ (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∀ (g : ℕ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), Arxiv161203068WythoffGriDeepen.countError L lam s =o[Filter.atTop] fun (D : ℕ) => ↑D) ↔ Arxiv161203068WythoffGriDeepen.BlocksSublinear L J g lam",
+      "statement_sha256": "cccf609fc7867e8c48fc6314d66203bc7d16252a41a894e94c723a69099d7557",
+      "statement_typed": "∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Set.Finite J → ∀ (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∀ (g : ℕ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), Arxiv161203068WythoffGriDeepen.countError L lam s =o[Filter.atTop] fun (D : ℕ) => (↑D : ℝ)) ↔ Arxiv161203068WythoffGriDeepen.BlocksSublinear L J g lam"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "Arxiv161203068WythoffGriDeepen.wythoff_strip_theorem",
+      "statement": "(∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∀ (g : ℕ) (s : Arxiv161203068WythoffGriDeepen.Side) (a b : ℕ), Arxiv161203068WythoffGriDeepen.SideBlock L J g s a b → |↑b - lam s * ↑a| ≤ Arxiv161203068WythoffGriDeepen.forwardConst k lam * (1 + ↑g + ↑(Arxiv161203068WythoffGriDeepen.jumpCount J ↑b) + Arxiv161203068WythoffGriDeepen.discrepancy L lam b)) ∧ (∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Set.Finite J → ∀ (g : ℕ) (e : ℤ), ∀ c ∈ L e, ∃! B : ℕ × ℕ, Arxiv161203068WythoffGriDeepen.Occupies L J g e c B.1 B.2) ∧ (∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Set.Finite J → ∀ (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∀ (g : ℕ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), Arxiv161203068WythoffGriDeepen.countError L lam s =O[Filter.atTop] fun (x : ℕ) => 1) → Arxiv161203068WythoffGriDeepen.BlocksBounded L J g lam) ∧ ((∀ (s : Arxiv161203068WythoffGriDeepen.Side), Arxiv161203068WythoffGriDeepen.mu (fun (x : Arxiv161203068WythoffGriDeepen.Side) => 2) s = 2 / 3) ∧ Arxiv161203068WythoffGriDeepen.LabelsUnbounded Arxiv161203068WythoffGriDeepen.evenBoard ∧ (∀ (s : Arxiv161203068WythoffGriDeepen.Side) (a b : ℕ), Arxiv161203068WythoffGriDeepen.SideBlock Arxiv161203068WythoffGriDeepen.evenBoard ∅ 0 s a b → b = 2 * a) ∧ ∀ (s : Arxiv161203068WythoffGriDeepen.Side) (C : ℝ), ∃ (D : ℕ), C < |↑(Arxiv161203068WythoffGriDeepen.labelCount Arxiv161203068WythoffGriDeepen.evenBoard s ↑D) - 2 / 3 * ↑D|) ∧ (∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Set.Finite J → ∀ (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∀ (g : ℕ), Arxiv161203068WythoffGriDeepen.BlocksBounded L J g lam ↔ Arxiv161203068WythoffGriDeepen.gamma L lam < ⊤) ∧ (∀ (k : ℕ) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∃ (C' : ℝ), ∀ (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → Arxiv161203068WythoffGriDeepen.gamma L lam < ⊤ → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Set.Finite J → ∀ (g : ℕ) (s : Arxiv161203068WythoffGriDeepen.Side) (a b : ℕ), Arxiv161203068WythoffGriDeepen.SideBlock L J g s a b → |↑b - lam s * ↑a| ≤ C' * (1 + ↑g + ↑(Set.ncard J) + (Arxiv161203068WythoffGriDeepen.gamma L lam).toReal)) ∧ (∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Set.Finite J → ∀ (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∀ (g : ℕ) (K₀ : ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side) (a b : ℕ), Arxiv161203068WythoffGriDeepen.SideBlock L J g s a b → |↑b - lam s * ↑a| ≤ K₀) → Arxiv161203068WythoffGriDeepen.gamma L lam ≤ ENNReal.ofReal (4 * K₀ / (min (lam Arxiv161203068WythoffGriDeepen.Side.plus) (lam Arxiv161203068WythoffGriDeepen.Side.minus) - 1) + 2 ^ k + 3)) ∧ (∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∀ (J J' : Arxiv161203068WythoffGriDeepen.JumpSet), Set.Finite J → Set.Finite J' → ∀ (g g' : ℕ), Arxiv161203068WythoffGriDeepen.BlocksBounded L J g lam ↔ Arxiv161203068WythoffGriDeepen.BlocksBounded L J' g' lam) ∧ (∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Set.Finite J → ∀ (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∀ (g : ℕ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), Arxiv161203068WythoffGriDeepen.countError L lam s =o[Filter.atTop] fun (D : ℕ) => ↑D) ↔ Arxiv161203068WythoffGriDeepen.BlocksSublinear L J g lam) ∧ (∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∀ (g : ℕ) (F : ℕ → ℝ), Arxiv161203068WythoffGriDeepen.IsErrorFunction F → (fun (T : ℕ) => ↑(Arxiv161203068WythoffGriDeepen.jumpCount J ↑T)) =O[Filter.atTop] F → (∀ (s : Arxiv161203068WythoffGriDeepen.Side), Arxiv161203068WythoffGriDeepen.countError L lam s =O[Filter.atTop] F) → Arxiv161203068WythoffGriDeepen.MeetsAllLines L J g ∧ Arxiv161203068WythoffGriDeepen.BlocksWithin L J g lam F) ∧ (∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∀ (g : ℕ) (F : ℕ → ℝ), Arxiv161203068WythoffGriDeepen.IsErrorFunction F → Arxiv161203068WythoffGriDeepen.SumCondition F (Arxiv161203068WythoffGriDeepen.slopeProduct lam) → (fun (T : ℕ) => ↑(Arxiv161203068WythoffGriDeepen.jumpCount J ↑T)) =O[Filter.atTop] F → Arxiv161203068WythoffGriDeepen.MeetsAllLines L J g → Arxiv161203068WythoffGriDeepen.BlocksWithin L J g lam F → ∀ (s : Arxiv161203068WythoffGriDeepen.Side), Arxiv161203068WythoffGriDeepen.countError L lam s =O[Filter.atTop] F) ∧ (∀ (c : ℝ), 0 < c → c < 1 → ∀ (Lam : ℝ), 1 < Lam → (Arxiv161203068WythoffGriDeepen.IsErrorFunction fun (T : ℕ) => max 1 ↑T ^ c) ∧ Arxiv161203068WythoffGriDeepen.SumCondition (fun (T : ℕ) => max 1 ↑T ^ c) Lam) ∧ ((Arxiv161203068WythoffGriDeepen.IsErrorFunction fun (x : ℕ) => 1) ∧ Arxiv161203068WythoffGriDeepen.LabelsUnbounded Arxiv161203068WythoffGriDeepen.evenBoard ∧ ((fun (T : ℕ) => ↑(Arxiv161203068WythoffGriDeepen.jumpCount ∅ ↑T)) =O[Filter.atTop] fun (x : ℕ) => 1) ∧ Arxiv161203068WythoffGriDeepen.MeetsAllLines Arxiv161203068WythoffGriDeepen.evenBoard ∅ 0 ∧ (Arxiv161203068WythoffGriDeepen.BlocksWithin Arxiv161203068WythoffGriDeepen.evenBoard ∅ 0 (fun (x : Arxiv161203068WythoffGriDeepen.Side) => 2) fun (x : ℕ) => 1) ∧ ∀ (s : Arxiv161203068WythoffGriDeepen.Side), ¬Arxiv161203068WythoffGriDeepen.countError Arxiv161203068WythoffGriDeepen.evenBoard (fun (x : Arxiv161203068WythoffGriDeepen.Side) => 2) s =O[Filter.atTop] fun (x : ℕ) => 1) ∧ (∀ (k : ℕ), (∀ (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ((∀ (s : Arxiv161203068WythoffGriDeepen.Side), Arxiv161203068WythoffGriDeepen.mu lam s = 2 ^ k) ↔ ∀ (s : Arxiv161203068WythoffGriDeepen.Side), lam s = Arxiv161203068WythoffGriDeepen.fullSlope k)) ∧ 1 < Arxiv161203068WythoffGriDeepen.fullSlope k ∧ ∀ (T : ℕ), Arxiv161203068WythoffGriDeepen.discrepancy (Arxiv161203068WythoffGriDeepen.fullBoard k) (fun (x : Arxiv161203068WythoffGriDeepen.Side) => Arxiv161203068WythoffGriDeepen.fullSlope k) T = 0) ∧ (∀ (k : ℕ) (f : ℕ → ℕ), Monotone f → ((∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Arxiv161203068WythoffGriDeepen.JumpsBelow J f → Arxiv161203068WythoffGriDeepen.NearLines k J 0 (Arxiv161203068WythoffGriDeepen.fullSlope k)) ↔ ∃ (K : ℕ), ∀ (R : ℕ), f R ≤ K)) ∧ (∀ (k : ℕ) (f : ℕ → ℕ), Monotone f → ((∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Arxiv161203068WythoffGriDeepen.JumpsBelow J f → Arxiv161203068WythoffGriDeepen.SlopesConverge k J 0 (Arxiv161203068WythoffGriDeepen.fullSlope k)) ↔ (fun (R : ℕ) => ↑(f R)) =o[Filter.atTop] fun (R : ℕ) => ↑R)) ∧ (∀ (k : ℕ) (f : ℕ → ℕ), Monotone f → (¬∃ (K : ℕ), ∀ (R : ℕ), f R ≤ K) → ∃ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Arxiv161203068WythoffGriDeepen.JumpsSymmetric J ∧ Arxiv161203068WythoffGriDeepen.JumpsBelow J f ∧ ∀ (g : ℕ), ¬Arxiv161203068WythoffGriDeepen.NearLines k J g (Arxiv161203068WythoffGriDeepen.fullSlope k)) ∧ (∀ (k : ℕ) (f : ℕ → ℕ), Monotone f → (¬(fun (R : ℕ) => ↑(f R)) =o[Filter.atTop] fun (R : ℕ) => ↑R) → ∃ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Arxiv161203068WythoffGriDeepen.JumpsSymmetric J ∧ Arxiv161203068WythoffGriDeepen.JumpsBelow J f ∧ ∀ (g : ℕ), ¬Arxiv161203068WythoffGriDeepen.SlopesConverge k J g (Arxiv161203068WythoffGriDeepen.fullSlope k)) ∧ (∃ (decide : ℕ × List (ℕ+ × ℕ+) × ℕ × List Arxiv161203068WythoffGriDeepen.Token → Bool), Computable decide ∧ ∀ (k : ℕ) (J : List (ℕ+ × ℕ+)) (g : ℕ) (φ : Arxiv161203068WythoffGriDeepen.LinFormula), decide (k, J, g, φ.word) = true ↔ ∃ (x : ℕ) (y : ℕ), Arxiv161203068WythoffGriDeepen.LevelPosition (Arxiv161203068WythoffGriDeepen.fullBoard k) {w : ℕ+ × ℕ+ | w ∈ J} g (x, y) ∧ φ.Holds x y) ∧ (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < Arxiv161203068WythoffGriDeepen.halfSlopes s) ∧ Arxiv161203068WythoffGriDeepen.LabelsUnbounded Arxiv161203068WythoffGriDeepen.halfBoard ∧ Arxiv161203068WythoffGriDeepen.mu Arxiv161203068WythoffGriDeepen.halfSlopes Arxiv161203068WythoffGriDeepen.Side.plus = 1 / 2 ∧ Arxiv161203068WythoffGriDeepen.mu Arxiv161203068WythoffGriDeepen.halfSlopes Arxiv161203068WythoffGriDeepen.Side.minus = 1 ∧ ∀ (T : ℕ), Arxiv161203068WythoffGriDeepen.discrepancy Arxiv161203068WythoffGriDeepen.halfBoard Arxiv161203068WythoffGriDeepen.halfSlopes T ≤ 1 / 2",
+      "statement_sha256": "a6591787971aa14a51bea576aa7067b1fb4ea8d7d1fa46af1460929e5b3cd54d",
+      "statement_typed": "(∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∀ (g : ℕ) (s : Arxiv161203068WythoffGriDeepen.Side) (a b : ℕ), Arxiv161203068WythoffGriDeepen.SideBlock L J g s a b → |(↑b : ℝ) - lam s * (↑a : ℝ)| ≤ Arxiv161203068WythoffGriDeepen.forwardConst k lam * (1 + (↑g : ℝ) + (↑(Arxiv161203068WythoffGriDeepen.jumpCount J (↑b : ℝ)) : ℝ) + Arxiv161203068WythoffGriDeepen.discrepancy L lam b)) ∧ (∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Set.Finite J → ∀ (g : ℕ) (e : ℤ), ∀ c ∈ L e, ∃! B : ℕ × ℕ, Arxiv161203068WythoffGriDeepen.Occupies L J g e c B.1 B.2) ∧ (∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Set.Finite J → ∀ (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∀ (g : ℕ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), Arxiv161203068WythoffGriDeepen.countError L lam s =O[Filter.atTop] fun (x : ℕ) => 1) → Arxiv161203068WythoffGriDeepen.BlocksBounded L J g lam) ∧ ((∀ (s : Arxiv161203068WythoffGriDeepen.Side), Arxiv161203068WythoffGriDeepen.mu (fun (x : Arxiv161203068WythoffGriDeepen.Side) => 2) s = 2 / 3) ∧ Arxiv161203068WythoffGriDeepen.LabelsUnbounded Arxiv161203068WythoffGriDeepen.evenBoard ∧ (∀ (s : Arxiv161203068WythoffGriDeepen.Side) (a b : ℕ), Arxiv161203068WythoffGriDeepen.SideBlock Arxiv161203068WythoffGriDeepen.evenBoard ∅ 0 s a b → b = 2 * a) ∧ ∀ (s : Arxiv161203068WythoffGriDeepen.Side) (C : ℝ), ∃ (D : ℕ), C < |(↑(Arxiv161203068WythoffGriDeepen.labelCount Arxiv161203068WythoffGriDeepen.evenBoard s (↑D : ℝ)) : ℝ) - 2 / 3 * (↑D : ℝ)|) ∧ (∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Set.Finite J → ∀ (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∀ (g : ℕ), Arxiv161203068WythoffGriDeepen.BlocksBounded L J g lam ↔ Arxiv161203068WythoffGriDeepen.gamma L lam < ⊤) ∧ (∀ (k : ℕ) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∃ (C' : ℝ), ∀ (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → Arxiv161203068WythoffGriDeepen.gamma L lam < ⊤ → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Set.Finite J → ∀ (g : ℕ) (s : Arxiv161203068WythoffGriDeepen.Side) (a b : ℕ), Arxiv161203068WythoffGriDeepen.SideBlock L J g s a b → |(↑b : ℝ) - lam s * (↑a : ℝ)| ≤ C' * (1 + (↑g : ℝ) + (↑(Set.ncard J) : ℝ) + (Arxiv161203068WythoffGriDeepen.gamma L lam).toReal)) ∧ (∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Set.Finite J → ∀ (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∀ (g : ℕ) (K₀ : ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side) (a b : ℕ), Arxiv161203068WythoffGriDeepen.SideBlock L J g s a b → |(↑b : ℝ) - lam s * (↑a : ℝ)| ≤ K₀) → Arxiv161203068WythoffGriDeepen.gamma L lam ≤ ENNReal.ofReal (4 * K₀ / (min (lam Arxiv161203068WythoffGriDeepen.Side.plus) (lam Arxiv161203068WythoffGriDeepen.Side.minus) - 1) + 2 ^ k + 3)) ∧ (∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∀ (J J' : Arxiv161203068WythoffGriDeepen.JumpSet), Set.Finite J → Set.Finite J' → ∀ (g g' : ℕ), Arxiv161203068WythoffGriDeepen.BlocksBounded L J g lam ↔ Arxiv161203068WythoffGriDeepen.BlocksBounded L J' g' lam) ∧ (∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Set.Finite J → ∀ (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∀ (g : ℕ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), Arxiv161203068WythoffGriDeepen.countError L lam s =o[Filter.atTop] fun (D : ℕ) => (↑D : ℝ)) ↔ Arxiv161203068WythoffGriDeepen.BlocksSublinear L J g lam) ∧ (∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∀ (g : ℕ) (F : ℕ → ℝ), Arxiv161203068WythoffGriDeepen.IsErrorFunction F → (fun (T : ℕ) => (↑(Arxiv161203068WythoffGriDeepen.jumpCount J (↑T : ℝ)) : ℝ)) =O[Filter.atTop] F → (∀ (s : Arxiv161203068WythoffGriDeepen.Side), Arxiv161203068WythoffGriDeepen.countError L lam s =O[Filter.atTop] F) → Arxiv161203068WythoffGriDeepen.MeetsAllLines L J g ∧ Arxiv161203068WythoffGriDeepen.BlocksWithin L J g lam F) ∧ (∀ {k : ℕ} (L : Arxiv161203068WythoffGriDeepen.Board k), Arxiv161203068WythoffGriDeepen.LabelsUnbounded L → ∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet) (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ∀ (g : ℕ) (F : ℕ → ℝ), Arxiv161203068WythoffGriDeepen.IsErrorFunction F → Arxiv161203068WythoffGriDeepen.SumCondition F (Arxiv161203068WythoffGriDeepen.slopeProduct lam) → (fun (T : ℕ) => (↑(Arxiv161203068WythoffGriDeepen.jumpCount J (↑T : ℝ)) : ℝ)) =O[Filter.atTop] F → Arxiv161203068WythoffGriDeepen.MeetsAllLines L J g → Arxiv161203068WythoffGriDeepen.BlocksWithin L J g lam F → ∀ (s : Arxiv161203068WythoffGriDeepen.Side), Arxiv161203068WythoffGriDeepen.countError L lam s =O[Filter.atTop] F) ∧ (∀ (c : ℝ), 0 < c → c < 1 → ∀ (Lam : ℝ), 1 < Lam → (Arxiv161203068WythoffGriDeepen.IsErrorFunction fun (T : ℕ) => max 1 (↑T : ℝ) ^ c) ∧ Arxiv161203068WythoffGriDeepen.SumCondition (fun (T : ℕ) => max 1 (↑T : ℝ) ^ c) Lam) ∧ ((Arxiv161203068WythoffGriDeepen.IsErrorFunction fun (x : ℕ) => 1) ∧ Arxiv161203068WythoffGriDeepen.LabelsUnbounded Arxiv161203068WythoffGriDeepen.evenBoard ∧ ((fun (T : ℕ) => (↑(Arxiv161203068WythoffGriDeepen.jumpCount ∅ (↑T : ℝ)) : ℝ)) =O[Filter.atTop] fun (x : ℕ) => 1) ∧ Arxiv161203068WythoffGriDeepen.MeetsAllLines Arxiv161203068WythoffGriDeepen.evenBoard ∅ 0 ∧ (Arxiv161203068WythoffGriDeepen.BlocksWithin Arxiv161203068WythoffGriDeepen.evenBoard ∅ 0 (fun (x : Arxiv161203068WythoffGriDeepen.Side) => 2) fun (x : ℕ) => 1) ∧ ∀ (s : Arxiv161203068WythoffGriDeepen.Side), ¬Arxiv161203068WythoffGriDeepen.countError Arxiv161203068WythoffGriDeepen.evenBoard (fun (x : Arxiv161203068WythoffGriDeepen.Side) => 2) s =O[Filter.atTop] fun (x : ℕ) => 1) ∧ (∀ (k : ℕ), (∀ (lam : Arxiv161203068WythoffGriDeepen.Side → ℝ), (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < lam s) → ((∀ (s : Arxiv161203068WythoffGriDeepen.Side), Arxiv161203068WythoffGriDeepen.mu lam s = 2 ^ k) ↔ ∀ (s : Arxiv161203068WythoffGriDeepen.Side), lam s = Arxiv161203068WythoffGriDeepen.fullSlope k)) ∧ 1 < Arxiv161203068WythoffGriDeepen.fullSlope k ∧ ∀ (T : ℕ), Arxiv161203068WythoffGriDeepen.discrepancy (Arxiv161203068WythoffGriDeepen.fullBoard k) (fun (x : Arxiv161203068WythoffGriDeepen.Side) => Arxiv161203068WythoffGriDeepen.fullSlope k) T = 0) ∧ (∀ (k : ℕ) (f : ℕ → ℕ), Monotone f → ((∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Arxiv161203068WythoffGriDeepen.JumpsBelow J f → Arxiv161203068WythoffGriDeepen.NearLines k J 0 (Arxiv161203068WythoffGriDeepen.fullSlope k)) ↔ ∃ (K : ℕ), ∀ (R : ℕ), f R ≤ K)) ∧ (∀ (k : ℕ) (f : ℕ → ℕ), Monotone f → ((∀ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Arxiv161203068WythoffGriDeepen.JumpsBelow J f → Arxiv161203068WythoffGriDeepen.SlopesConverge k J 0 (Arxiv161203068WythoffGriDeepen.fullSlope k)) ↔ (fun (R : ℕ) => (↑(f R) : ℝ)) =o[Filter.atTop] fun (R : ℕ) => (↑R : ℝ))) ∧ (∀ (k : ℕ) (f : ℕ → ℕ), Monotone f → (¬∃ (K : ℕ), ∀ (R : ℕ), f R ≤ K) → ∃ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Arxiv161203068WythoffGriDeepen.JumpsSymmetric J ∧ Arxiv161203068WythoffGriDeepen.JumpsBelow J f ∧ ∀ (g : ℕ), ¬Arxiv161203068WythoffGriDeepen.NearLines k J g (Arxiv161203068WythoffGriDeepen.fullSlope k)) ∧ (∀ (k : ℕ) (f : ℕ → ℕ), Monotone f → (¬(fun (R : ℕ) => (↑(f R) : ℝ)) =o[Filter.atTop] fun (R : ℕ) => (↑R : ℝ)) → ∃ (J : Arxiv161203068WythoffGriDeepen.JumpSet), Arxiv161203068WythoffGriDeepen.JumpsSymmetric J ∧ Arxiv161203068WythoffGriDeepen.JumpsBelow J f ∧ ∀ (g : ℕ), ¬Arxiv161203068WythoffGriDeepen.SlopesConverge k J g (Arxiv161203068WythoffGriDeepen.fullSlope k)) ∧ (∃ (decide : ℕ × List (ℕ+ × ℕ+) × ℕ × List Arxiv161203068WythoffGriDeepen.Token → Bool), Computable decide ∧ ∀ (k : ℕ) (J : List (ℕ+ × ℕ+)) (g : ℕ) (φ : Arxiv161203068WythoffGriDeepen.LinFormula), decide (k, J, g, φ.word) = true ↔ ∃ (x : ℕ) (y : ℕ), Arxiv161203068WythoffGriDeepen.LevelPosition (Arxiv161203068WythoffGriDeepen.fullBoard k) {w : ℕ+ × ℕ+ | w ∈ J} g (x, y) ∧ φ.Holds x y) ∧ (∀ (s : Arxiv161203068WythoffGriDeepen.Side), 1 < Arxiv161203068WythoffGriDeepen.halfSlopes s) ∧ Arxiv161203068WythoffGriDeepen.LabelsUnbounded Arxiv161203068WythoffGriDeepen.halfBoard ∧ Arxiv161203068WythoffGriDeepen.mu Arxiv161203068WythoffGriDeepen.halfSlopes Arxiv161203068WythoffGriDeepen.Side.plus = 1 / 2 ∧ Arxiv161203068WythoffGriDeepen.mu Arxiv161203068WythoffGriDeepen.halfSlopes Arxiv161203068WythoffGriDeepen.Side.minus = 1 ∧ ∀ (T : ℕ), Arxiv161203068WythoffGriDeepen.discrepancy Arxiv161203068WythoffGriDeepen.halfBoard Arxiv161203068WythoffGriDeepen.halfSlopes T ≤ 1 / 2"
+    }
+  ]
+}
