@@ -1,0 +1,26 @@
+{
+  "checks": [],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "samplecount": {
+      "auxiliary": false,
+      "key": "samplecount",
+      "note": "",
+      "ratio": null,
+      "raw": "3644",
+      "tex": "3644",
+      "word": "three thousand six hundred forty-four"
+    },
+    "samplecut": {
+      "auxiliary": false,
+      "key": "samplecut",
+      "note": "",
+      "ratio": null,
+      "raw": "5462",
+      "tex": "5462",
+      "word": "five thousand four hundred sixty-two"
+    }
+  }
+}
