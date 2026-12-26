@@ -1,4 +1,4 @@
-# Formalization Status (`Arxiv161203068WythoffGriDeepen`)
+# Formalization Status (`BoundedStripsWythoffGamesDeletedDiagonals`)
 
 **Remaining barriers: 0. No compared theorem has an external hypothesis.**
 

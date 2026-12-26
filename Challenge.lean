@@ -36,7 +36,7 @@ Two conventions hold throughout. The two sides of the board are the signs `Side.
 
 @[expose] public section
 
-namespace Arxiv161203068WythoffGriDeepen
+namespace BoundedStripsWythoffGamesDeletedDiagonals
 
 open Filter Asymptotics
 open scoped ENNReal
@@ -605,4 +605,4 @@ theorem wythoff_strip_theorem :
     ∀ T : ℕ, discrepancy halfBoard halfSlopes T ≤ 1 / 2) := by
   sorry
 
-end Arxiv161203068WythoffGriDeepen
+end BoundedStripsWythoffGamesDeletedDiagonals

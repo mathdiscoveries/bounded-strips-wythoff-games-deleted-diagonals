@@ -301,12 +301,12 @@ sources:
 lean:
   version: "leanprover/lean4:v4.35.0"
   mathlib_version: "v4.35.0"
-  target: "Arxiv161203068WythoffGriDeepen"
+  target: "BoundedStripsWythoffGamesDeletedDiagonals"
   challenge_file: "Challenge.lean"
   solution_file: "Solution.lean"
   comparator_config: "comparator.json"
-  verify_file: "Arxiv161203068WythoffGriDeepen/Verify.lean"
-  sanity_file: "Arxiv161203068WythoffGriDeepen/Sanity.lean"
+  verify_file: "BoundedStripsWythoffGamesDeletedDiagonals/Verify.lean"
+  sanity_file: "BoundedStripsWythoffGamesDeletedDiagonals/Sanity.lean"
 
 verification:
   status: "verified"
@@ -350,7 +350,7 @@ review:
   notes: "No human mathematician has yet refereed the proof."
 
 alignment:
-  namespace: "Arxiv161203068WythoffGriDeepen"
+  namespace: "BoundedStripsWythoffGamesDeletedDiagonals"
   theorems:
     - name: "wythoff_strip_theorem"
       informal: "The whole theorem in one statement: the conjunction of the statements of the 20 other compared theorems."

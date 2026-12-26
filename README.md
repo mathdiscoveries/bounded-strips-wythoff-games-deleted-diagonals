@@ -138,7 +138,7 @@ and 349 supporting declarations, 104 of them in `Sanity.lean`.
 
 - `Challenge.lean`, `Solution.lean`, `comparator.json`: statements, proofs and configuration for the
   comparator.
-- `Arxiv161203068WythoffGriDeepen/Defs.lean`: the definitions, the same as in `Challenge.lean`.
+- `BoundedStripsWythoffGamesDeletedDiagonals/Defs.lean`: the definitions, the same as in `Challenge.lean`.
 - `Basic.lean`, `Blocks.lean`: Grundy values and the block recurrence.
 - `Counting.lean`, `Level.lean`, `Sides.lean`, `Rank.lean`: the rank theorem and occupancy.
 - `Index.lean`, `Forward.lean`: the forward estimate.
@@ -207,8 +207,8 @@ cover print-only sources or unindexed manuscripts.
 
 ```sh
 lake exe cache get
-lake build Arxiv161203068WythoffGriDeepen Arxiv161203068WythoffGriDeepen.Sanity Solution
-lake env lean Arxiv161203068WythoffGriDeepen/Verify.lean
+lake build BoundedStripsWythoffGamesDeletedDiagonals BoundedStripsWythoffGamesDeletedDiagonals.Sanity Solution
+lake env lean BoundedStripsWythoffGamesDeletedDiagonals/Verify.lean
 ```
 
 Companion page: https://mathdiscoveries.org/results/bounded-strips-wythoff-games-deleted-diagonals

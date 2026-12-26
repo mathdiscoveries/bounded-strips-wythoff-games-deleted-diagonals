@@ -1,0 +1,766 @@
+'BoundedStripsWythoffGamesDeletedDiagonals.Atom.half_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Atom.off_eq' depends on axioms: [propext]
+'BoundedStripsWythoffGamesDeletedDiagonals.Atom.size_eq' depends on axioms: [propext]
+'BoundedStripsWythoffGamesDeletedDiagonals.BlockStep.measure_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.BlockStep.value_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.BlockSystem.col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.BlockSystem.diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.BlockSystem.reason' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.BlockSystem.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.BlockSystem.transpose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.EvenCold.present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.EvenCold.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.IsErrorFunction.doubling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.IsErrorFunction.of_linear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Move.grundy_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Move.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Move.pair_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Move.sum_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.RowMap.eq_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.RowMap.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.RowMap.label_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.RowMap.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.RowMap.val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.alpha_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.alpha_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.blocksBounded_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.blocksBounded_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.blocksSublinear_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.blocksSublinear_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.blocksWithin_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.blocksWithin_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.bounded_error_forward_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.cold_of_all_jumps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.countError_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.countError_fullBoard_isBigO' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.countError_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.discrepancy_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.discrepancy_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.evenBoard_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.evenBoard_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.exact_criterion_independent_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.exact_criterion_lower_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.exact_criterion_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.exact_criterion_upper_inner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.exact_criterion_upper_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.forwardConst_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.forwardConst_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.forward_estimate_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.fullBoard_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.fullBoard_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.fullSlope_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.fullSlope_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.full_board_bounded_iff_nonvacuous' does not depend on any axioms
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.full_board_bounded_violation_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.full_board_slopes_iff_nonvacuous' does not depend on any axioms
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.full_board_slopes_violation_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.gamma_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.gamma_fullBoard_lt_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.gamma_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.general_error_converse_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.general_error_forward_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.grundy_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.grundy_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.halfBoard_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.halfBoard_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.halfSlopes_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.halfSlopes_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.holds_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.holds_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.isErrorFunction_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.isErrorFunction_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.jumpCount_empty_isBigO' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.jumpCount_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.jumpCount_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.jumpsBelow_example' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.jumpsBelow_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.jumpsBelow_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.jumpsSymmetric_fails' depends on axioms: [propext]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.jumpsSymmetric_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.labelCount_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.labelCount_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.labelsUnbounded_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.labelsUnbounded_fullBoard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.labelsUnbounded_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.levelBlock_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.levelBlock_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.levelPosition_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.levelPosition_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.level_formula_examples' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.lineDist_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.lineDist_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.meetsAllLines_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.meetsAllLines_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.mex_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.mex_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.move_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.move_fails_absent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.move_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.mu_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.mu_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.nearLines_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.nearLines_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.occupancy_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.occupies_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.occupies_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.power_error_admissible_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.present_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.present_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.present_of_side_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.ratCode_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.ratCode_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.sideBlock_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.sideBlock_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.side_opp_fails' depends on axioms: [propext]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.side_opp_holds' does not depend on any axioms
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.side_signed_fails' does not depend on any axioms
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.side_signed_holds' does not depend on any axioms
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.slopeProduct_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.slopeProduct_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.slopesConverge_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.slopesConverge_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.sqrt_error_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.sublinear_error_iff_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.sumCondition_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.sumCondition_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.word_fails' depends on axioms: [propext, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.Sanity.word_holds' depends on axioms: [propext, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.SidePoints.complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.SidePoints.countDev_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.SidePoints.countDev_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.SidePoints.eq_of_truncate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.SidePoints.exists_point_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.SidePoints.exists_point_ge_any' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.SidePoints.exists_points_finset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.SidePoints.exists_strict_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.SidePoints.exists_sublinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.SidePoints.fill_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.SidePoints.forward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.SidePoints.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.SidePoints.inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.SidePoints.labelCount_near_farCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.SidePoints.labelCount_near_pointCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.SidePoints.levelBlock_minus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.SidePoints.levelBlock_plus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.SidePoints.occupied' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.SidePoints.pointCount_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.SidePoints.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.SidePoints.rank_abs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.SidePoints.rank_any' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.SidePoints.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.SidePoints.rows_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.SidePoints.sideBlock_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.SidePoints.sufficiency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.StageState.fin' does not depend on any axioms
+'BoundedStripsWythoffGamesDeletedDiagonals.StageState.symm' does not depend on any axioms
+'BoundedStripsWythoffGamesDeletedDiagonals.abs_balance_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.abs_card_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.alpha_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.alpha_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.alpha_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.atom_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.balance_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.blockStep_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.blockSystem_blockValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.blockValue_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.blockValue_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.block_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.blocksSublinear_of' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.bounded_error_converse_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.bounded_error_forward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.card_columns_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.card_evenBoard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.card_grow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.card_labelSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.card_le_of_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.card_le_of_interval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.card_le_of_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.card_passed_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.card_points_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.card_stageVectors_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.card_straddle_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.classical_cold_far' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.classical_row_cold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.clear_denominators' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.codeValue_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.coe_toPNat'' does not depend on any axioms
+'BoundedStripsWythoffGamesDeletedDiagonals.cold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.countDev_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.countDev_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.countDev_le_of_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.countDev_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.countError_at_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.countError_fullBoard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.countError_isBigO_of_dev' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.countError_isLittleO_of' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.countError_le_discrepancy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.countError_le_of_dev' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.discrepancy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.discrepancy_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.evalWord_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.evenBoard_cold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.evenCold_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.evenExp_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.evenExp_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.exact_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.exact_criterion_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.exact_criterion_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.exact_criterion_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.exists_blockStep_of_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.exists_bound_of_eventually' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.exists_countError_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.exists_evenBoard_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.exists_finset_sideJumps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.exists_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.exists_le_of_isBigO' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.exists_le_of_isLittleO' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.exists_limit_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.exists_linear_le_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.exists_move_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.exists_nearly_linear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.exists_point_in_interval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.exists_position_beyond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.exists_position_of_block' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.exists_sideBlock_of_position' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.exists_sidePoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.exists_slope_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.exists_small_solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.exists_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.exists_stageStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.exists_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.farCount_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.farCount_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.farCount_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.farCount_near_pointCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.findIdx_range_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.foldl_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.followerIn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.followerValues_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.forwardConst_fullSlope_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.forwardConst_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.forward_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.forward_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.forward_fullBoard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.fullBoard_line_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.fullSlope_lt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.fullSlope_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.full_board_bounded_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.full_board_bounded_violation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.full_board_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.full_board_slopes_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.full_board_slopes_violation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.gamma_evenBoard_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.gamma_fullBoard_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.general_error_converse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.general_error_converse_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.general_error_forward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.grundy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.grundy_eq_blockValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.grundy_eq_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.grundy_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.half_board_example' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.half_lt_fullSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.holds_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.holds_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.holds_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.index_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.isLittleO_of_exists_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.jumpCount_le_ncard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.jumpCount_transpose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.jumps_le_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.labelCount_ceil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.labelCount_evenBoard_rec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.labelCount_fullBoard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.labelCount_halfBoard_minus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.labelCount_halfBoard_plus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.labelCount_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.labelCount_natCast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.labelCount_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.labelsUnbounded_evenBoard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.labelsUnbounded_fullBoard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.labelsUnbounded_of' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.lamMin_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.lam_le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.le_card_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.le_farCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.le_rankBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.levelBlock_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.levelBlock_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.levelBlock_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.levelTriple_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.level_formula_decidable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.meetsAllLines_evenBoard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.meetsAllLines_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.meetsAllLines_of_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.mem_labelSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.mem_of_lt_mex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.mem_truncate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.mex_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.mex_notMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.move_iff_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.muMin_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.muMin_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.mu_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.mu_fullSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.mu_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.mu_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.mu_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.ncard_truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.nearLines_of_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.occupies_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.one_le_slope_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.one_lt_lamMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.one_lt_slopeProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.plusLabels_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.plusLabels_le_of_empty_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.plusLabels_sideBoard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.pointCount_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.pointCount_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.pointCount_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.positionBound_cast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.position_block_estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.position_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.power_error_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.present_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.present_evenBoard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.present_fullBoard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.present_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.primrecPred_atomTrue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.primrecPred_boundedMove' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.primrecPred_exists_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.primrecPred_found' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.primrec_codeValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.primrec_evalStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.primrec_evalWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.primrec_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.primrec_natAbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.primrec_neg_toNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.primrec_pnat_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.primrec_searchBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.primrec_toNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.primrec_tokenBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.primrec_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.primrec_wordBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.psiFun_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.psiFun_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.psiFun_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.rankBound_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.ratCode_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.same_truth_beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.sideBlock_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.sideBlock_evenBoard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.sideBoard_natCast' depends on axioms: [propext, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.sideSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.side_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.side_nonempty' does not depend on any axioms
+'BoundedStripsWythoffGamesDeletedDiagonals.side_opp_opp' does not depend on any axioms
+'BoundedStripsWythoffGamesDeletedDiagonals.sign_beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.slopeForm_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.slopeProduct_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.slopesConverge_of_sublinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.sq_card_le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.stageWidth_le' depends on axioms: [propext]
+'BoundedStripsWythoffGamesDeletedDiagonals.sublinear_error_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.truncate_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.wythoff_strip_theorem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.xor_cancel_left' depends on axioms: [propext, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.xor_cancel_right' depends on axioms: [propext, Quot.sound]
+'BoundedStripsWythoffGamesDeletedDiagonals.xor_reach' depends on axioms: [propext, Classical.choice, Quot.sound]

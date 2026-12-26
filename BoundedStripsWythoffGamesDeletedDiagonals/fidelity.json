@@ -1,0 +1,470 @@
+{
+  "schema_version": 2,
+  "discipline": "pure-math",
+  "sources_sha256": "7c7f3b899b021247aa62cb7ecf55f4ccf2b6126d3d22205f450d6bacc758fb83",
+  "scope": {
+    "axiom_reports": 370,
+    "specification_definitions": 69,
+    "compared_theorems": 21,
+    "supporting": 349,
+    "note": "Verify.lean queries 21 compared theorems and 349 other declarations, including 104 in Sanity. The comparator separately checks 69 definition entries. The packet lists 44 named definitions and types. Helpers such as xorLabel have no standalone #print axioms query."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim_id": "C1",
+      "is_main": true,
+      "informal_statement": "There is an effective constant C depending only on h, lambda_+, lambda_-\n(not on the family (L_e), J or g) such that, for every g >= 0, every level-g block on side s satisfies\n|b - lambda_s a| <= C(1 + g + M(b) + Delta(b)).",
+      "lean_theorem": "BoundedStripsWythoffGamesDeletedDiagonals.forward_estimate",
+      "lean_statement_sha256": "f1277499fd276751c1864c37cd83fbec2cfb43a07a9caf95e6a20f88f20d785d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "forwardConst is explicit in h and the two slopes. Both cutoffs use b, and J is arbitrary.",
+      "nonvacuous_witness": "BoundedStripsWythoffGamesDeletedDiagonals.Sanity.forward_estimate_nonvacuous"
+    },
+    {
+      "id": "C2",
+      "claim_id": "C2",
+      "is_main": true,
+      "informal_statement": "If J is finite, then for every g >= 0 every allowed diagonal label is occupied by\nlevel g exactly once.",
+      "lean_theorem": "BoundedStripsWythoffGamesDeletedDiagonals.occupancy",
+      "lean_statement_sha256": "e9bb65670327352c57545bc463a4a12319abd3e42976f27bda081ddc077f8509",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For finite J, uniqueness is for the ordered pair of block indices carrying the signed label. Remainders are existential.",
+      "nonvacuous_witness": "BoundedStripsWythoffGamesDeletedDiagonals.Sanity.occupancy_nonvacuous"
+    },
+    {
+      "id": "C3",
+      "claim_id": "C3",
+      "is_main": true,
+      "informal_statement": "If Q_s(D) = mu_s D + O(1) for both signs, then\nb = lambda_s a + O(1) on both sides.",
+      "lean_theorem": "BoundedStripsWythoffGamesDeletedDiagonals.bounded_error_forward",
+      "lean_statement_sha256": "e8d07f28fd3b0b3c7c7e157f718716c74c4b30888dbf6a681c7902b9e01f04a7",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Both eventual count bounds yield a uniform strip over both sides, for each finite J and level.",
+      "nonvacuous_witness": "BoundedStripsWythoffGamesDeletedDiagonals.Sanity.bounded_error_forward_nonvacuous"
+    },
+    {
+      "id": "C4",
+      "claim_id": "C4",
+      "is_main": true,
+      "informal_statement": "The converse of (a) is false in general. For h = 1, J empty,\ng = 0, lambda_+ = lambda_- = 2 (so mu_+ = mu_- = 2/3), and L_e = {0} when e = 0 or the exponent of 2 in\n|e| is even, L_e empty otherwise, every level-0 block has b = 2a exactly, while Q_s(D) - (2/3)D is\nunbounded.",
+      "lean_theorem": "BoundedStripsWythoffGamesDeletedDiagonals.bounded_error_converse_fails",
+      "lean_statement_sha256": "249558146f913b23da2437ea038cf7680cf595828914dea4e3a810fe91fb4004",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The valuation rule includes zero. With empty jumps and level zero, both densities equal 2/3, the blocks satisfy b = 2a, and each side has arbitrarily large absolute error."
+    },
+    {
+      "id": "C5",
+      "claim_id": "C5",
+      "is_main": true,
+      "informal_statement": "Let both label counts be unbounded, let λ_+, λ_- > 1, and let J be finite. For every g, the level-g blocks satisfy b = λ_s a + O(1) on both sides if and only if Γ is finite.",
+      "lean_theorem": "BoundedStripsWythoffGamesDeletedDiagonals.exact_criterion",
+      "lean_statement_sha256": "169ebbc55644fb85f17ceafeda2f7f01c4170da7979d818c675e1024754c2950",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The equivalence uses an extended supremum over both signs and every nonnegative real t.",
+      "nonvacuous_witness": "BoundedStripsWythoffGamesDeletedDiagonals.Sanity.exact_criterion_nonvacuous"
+    },
+    {
+      "id": "C6",
+      "claim_id": "C6",
+      "is_main": true,
+      "informal_statement": "For given h and λ_+, λ_- > 1 there is one constant C' such that, for every board with both label counts unbounded and Γ finite, every finite J and every g, all level-g blocks satisfy |b - λ_s a| ≤ C' (1 + g + |J| + Γ).",
+      "lean_theorem": "BoundedStripsWythoffGamesDeletedDiagonals.exact_criterion_upper",
+      "lean_statement_sha256": "84a2ebdc04421641872a5e98b5226de960b46ea6e436b4a272938bc48bc3f6c3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The choice of C′ precedes the board, jump set, level and block. The real estimate assumes finite Γ and finite J as stated.",
+      "nonvacuous_witness": "BoundedStripsWythoffGamesDeletedDiagonals.Sanity.exact_criterion_upper_nonvacuous"
+    },
+    {
+      "id": "C7",
+      "claim_id": "C7",
+      "is_main": true,
+      "informal_statement": "Let both label counts be unbounded, let λ_+, λ_- > 1, and let J be finite. If |b - λ_s a| ≤ K for all level-g blocks of both sides, for one g, then Γ ≤ 4K / (min(λ_+, λ_-) - 1) + h + 3.",
+      "lean_theorem": "BoundedStripsWythoffGamesDeletedDiagonals.exact_criterion_lower",
+      "lean_statement_sha256": "06e599c71a0c7d9e8d162049e5336e61fe732e0ddc9b1eec72d55d9c4a965622",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "A level block exists by finite-jump line coverage. Thus K₀ is nonnegative and ofReal preserves the bound with coefficient 4 and offset h + 3.",
+      "nonvacuous_witness": "BoundedStripsWythoffGamesDeletedDiagonals.Sanity.exact_criterion_lower_nonvacuous"
+    },
+    {
+      "id": "C8",
+      "claim_id": "C8",
+      "is_main": true,
+      "informal_statement": "In particular, whether the level-g blocks lie in bounded strips around\nthe two lines depends neither on g nor on the finite set J.",
+      "lean_theorem": "BoundedStripsWythoffGamesDeletedDiagonals.exact_criterion_independent",
+      "lean_statement_sha256": "27ebbd715ac8a40f9b5f71237146b1cfa2a3a86da15024e4822f2a495be2788e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The same board and slopes occur on both sides of the equivalence. The two finite jump sets and levels vary independently.",
+      "nonvacuous_witness": "BoundedStripsWythoffGamesDeletedDiagonals.Sanity.exact_criterion_independent_nonvacuous"
+    },
+    {
+      "id": "C9",
+      "claim_id": "C9",
+      "is_main": true,
+      "informal_statement": "Let J be finite and g >= 0. Then Q_s(D) = mu_s D + o(D) for both signs if and\nonly if b = lambda_s a + o(a) on both sides.",
+      "lean_theorem": "BoundedStripsWythoffGamesDeletedDiagonals.sublinear_error_iff",
+      "lean_statement_sha256": "0b08308cbe9f882c1e33465cffafc0255ece197d247f43b1ccd569d22b59872c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The count limit on natural D is equivalent to the two-sided estimate as the smaller coordinate tends to infinity.",
+      "nonvacuous_witness": "BoundedStripsWythoffGamesDeletedDiagonals.Sanity.sublinear_error_iff_nonvacuous"
+    },
+    {
+      "id": "C10",
+      "claim_id": "C10",
+      "is_main": true,
+      "informal_statement": "Let both label counts be unbounded and let λ_+, λ_- > 1. Let F be nondecreasing on the natural numbers with F ≥ 1, F(T) = o(T) and F(2T) = O(F(T)), and let J, finite or infinite, have M(T) = O(F(T)). If Q_s(D) = μ_s D + O(F(D)) for both signs, then for every g every row and every column contains a level-g block, and b = λ_s a + O(F(a)) on both sides.",
+      "lean_theorem": "BoundedStripsWythoffGamesDeletedDiagonals.general_error_forward",
+      "lean_statement_sha256": "d94927ef1d90d54eedfd046bb5d5a0c167685da581d7daa5a6f81267b0f6238f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "IsErrorFunction and the jump bound allow infinite J. The result supplies every row and column and a common bound including a = 0.",
+      "nonvacuous_witness": "BoundedStripsWythoffGamesDeletedDiagonals.Sanity.general_error_forward_nonvacuous"
+    },
+    {
+      "id": "C11",
+      "claim_id": "C11",
+      "is_main": true,
+      "informal_statement": "The reverse implication holds if in addition the sum of\nF(ceil(T/Lambda^k)) over integers k >= 0 with Lambda^k <= T is O(F(T))",
+      "lean_theorem": "BoundedStripsWythoffGamesDeletedDiagonals.general_error_converse",
+      "lean_statement_sha256": "2acbefd2b498264dd1c77c080c0e8d4ebde554b1491e9a6695a103421afa4852",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The converse takes both coverage and the strip estimate. The ceiling sum includes equality at Λ^m = T, and the output side is arbitrary.",
+      "nonvacuous_witness": "BoundedStripsWythoffGamesDeletedDiagonals.Sanity.general_error_converse_nonvacuous"
+    },
+    {
+      "id": "C12",
+      "claim_id": "C12",
+      "is_main": true,
+      "informal_statement": "For 0 < c < 1 the function F(T) = max(1, T)^c satisfies all conditions on F in the last two statements, and the condition on the sum for every Λ > 1.",
+      "lean_theorem": "BoundedStripsWythoffGamesDeletedDiagonals.power_error_admissible",
+      "lean_statement_sha256": "609d28969116a3e7f847c6d1d1752186bc81d7c4bef6f00a3f740ec7af3d6222",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The real power of max(1,T) satisfies the four conditions and the sum bound for every Λ > 1 and 0 < c < 1.",
+      "nonvacuous_witness": "BoundedStripsWythoffGamesDeletedDiagonals.Sanity.power_error_admissible_nonvacuous"
+    },
+    {
+      "id": "C13",
+      "claim_id": "C13",
+      "is_main": true,
+      "informal_statement": "It fails in general for F = 1.",
+      "lean_theorem": "BoundedStripsWythoffGamesDeletedDiagonals.general_error_converse_fails",
+      "lean_statement_sha256": "2cd7d562d1d8ce58632a305cef1f6589bfa162f33ca3b696a21efe19ed683a6f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The even board satisfies the constant error function and jump hypotheses and both geometric properties, while each count fails the eventual constant bound."
+    },
+    {
+      "id": "C14",
+      "claim_id": "C14",
+      "is_main": true,
+      "informal_statement": "On the full board the unique slopes with mu_+ = mu_- = h are lambda_+ = lambda_- =\nlambda = (1 + sqrt(1 + 4h^2))/(2h), and for them Delta = 0.",
+      "lean_theorem": "BoundedStripsWythoffGamesDeletedDiagonals.full_board_slopes",
+      "lean_statement_sha256": "0601b709690ae2f5134ce48eeb82aa3911cf81e638c3a9843259f3f19486cb7f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The equivalence gives uniqueness among slopes above one. The specified root exceeds one and every natural cutoff has zero discrepancy."
+    },
+    {
+      "id": "C15",
+      "claim_id": "C15",
+      "is_main": true,
+      "informal_statement": "Let f >= 0 be a nondecreasing integer-valued function on the nonnegative\nintegers. On the full board, all J with M <= f have cold positions at bounded distance from the two lines\nof slope lambda if and only if f is bounded",
+      "lean_theorem": "BoundedStripsWythoffGamesDeletedDiagonals.full_board_bounded_iff",
+      "lean_statement_sha256": "1e572db5e893f0ab117bb9fb5df4564182342769901bf71dcc4cabdbb85bc8a8",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For monotone natural f, the distance bound for cold positions may depend on J. The distance is the minimum of the two perpendicular distances.",
+      "nonvacuous_witness": "BoundedStripsWythoffGamesDeletedDiagonals.Sanity.full_board_bounded_iff_nonvacuous"
+    },
+    {
+      "id": "C16",
+      "claim_id": "C16",
+      "is_main": true,
+      "informal_statement": "Let f be a nondecreasing function from the natural numbers to themselves. On the full board, the slopes of the cold positions converge to the λ of full_board_slopes for every J with M ≤ f if and only if f(R) = o(R).",
+      "lean_theorem": "BoundedStripsWythoffGamesDeletedDiagonals.full_board_slopes_iff",
+      "lean_statement_sha256": "ab3ceaeb779ef354c3c9ceddf5499786ed0588cb50bc05ffaef8aa7b03e8a725",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The same allowance is tested for all J. Convergence uses the ratio at positive smaller coordinates tending to infinity.",
+      "nonvacuous_witness": "BoundedStripsWythoffGamesDeletedDiagonals.Sanity.full_board_slopes_iff_nonvacuous"
+    },
+    {
+      "id": "C17",
+      "claim_id": "C17",
+      "is_main": true,
+      "informal_statement": "When f is unbounded, respectively when f(R) is not o(R),\na single symmetric J with M <= f violates the respective conclusion on every Grundy level g >= 0\nsimultaneously.",
+      "lean_theorem": "BoundedStripsWythoffGamesDeletedDiagonals.full_board_bounded_violation",
+      "lean_statement_sha256": "94bfbe5c0d97232de13f9bf87a450f027b54990d66c431527e5fcf26257a4d64",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The first case chooses one symmetric J within the allowance before quantifying over every level with unbounded distance.",
+      "nonvacuous_witness": "BoundedStripsWythoffGamesDeletedDiagonals.Sanity.full_board_bounded_violation_nonvacuous"
+    },
+    {
+      "id": "C18",
+      "claim_id": "C18",
+      "is_main": true,
+      "informal_statement": "If a nondecreasing f from the natural numbers to themselves does not satisfy f(R) = o(R), then there is one symmetric J with M ≤ f such that, for every g, the slopes of the positions of Grundy value g on the full board do not converge to the λ of full_board_slopes.",
+      "lean_theorem": "BoundedStripsWythoffGamesDeletedDiagonals.full_board_slopes_violation",
+      "lean_statement_sha256": "43b2359a6a2825254a039368826038c296a2cd260f2aaedc95819d77e2055658",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The second case uses failure of little-o. One symmetric J under the allowance defeats convergence to the specified slope on every level.",
+      "nonvacuous_witness": "BoundedStripsWythoffGamesDeletedDiagonals.Sanity.full_board_slopes_violation_nonvacuous"
+    },
+    {
+      "id": "C19",
+      "claim_id": "C19",
+      "is_main": true,
+      "informal_statement": "There is an algorithm that, given h = 2^k, a finite J, an integer g >= 0 and a\nfinite Boolean combination of linear inequalities in x and y with rational coefficients, decides whether\nthe full board has a position (x,y) of Grundy value g satisfying it.",
+      "lean_theorem": "BoundedStripsWythoffGamesDeletedDiagonals.level_formula_decidable",
+      "lean_statement_sha256": "57d4f3993018e06b62d9e2dc106ac8e5a5d94ac47c8c6acea798bf1e807f41eb",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "One total Computable function works on every encoded formula. k determines h effectively, the jump list represents a set, and rational postfix words encode both comparisons and all Boolean operations."
+    },
+    {
+      "id": "C20",
+      "claim_id": "C20",
+      "is_main": true,
+      "informal_statement": "For h = 1, L_e = {0} for all e <= 0 and all positive even e,\nand L_e empty for positive odd e, the slopes lambda_+ = 1 + 2/sqrt(3) and lambda_- = sqrt(3) give\nmu_+ = 1/2, mu_- = 1 and Delta(T) <= 1/2 for all T.",
+      "lean_theorem": "BoundedStripsWythoffGamesDeletedDiagonals.half_board_example",
+      "lean_statement_sha256": "b785fdb50396210f3cf5661371bbae6e4748753a6f924c31f268b050bda86314",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The half board retains nonpositive and even offsets. The two stated slopes give the ordered densities, divergent counts and the uniform half-unit bound."
+    },
+    {
+      "id": "C21",
+      "claim_id": "C21",
+      "is_main": true,
+      "informal_statement": "The whole theorem in one statement: the conjunction of the statements of the 20 other compared theorems.",
+      "lean_theorem": "BoundedStripsWythoffGamesDeletedDiagonals.wythoff_strip_theorem",
+      "lean_statement_sha256": "0f9ccd265528ed972ce1d77a5675f0da2047b664c50f06b5fdd0335ba3c70aeb",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Main.lean assembles the twenty independently quantified statements in order, covering all eight parts."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.BlocksBounded",
+      "kind": "nat_truncating_sub",
+      "justification": "The residual b − λₛa is formed in ℝ after casting both coordinates, so negative errors survive."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.BlocksSublinear",
+      "kind": "nat_truncating_sub",
+      "justification": "The absolute value encloses real subtraction, even when b is below the predicted line."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.BlocksWithin",
+      "kind": "nat_truncating_sub",
+      "justification": "The casts of a and b give a real signed difference before taking absolute value and comparing with C F(a)."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.Present",
+      "kind": "division_operator",
+      "justification": "Natural division extracts block quotients by h = 2^k, positive even for k = 0."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.Present",
+      "kind": "modulo_operator",
+      "justification": "Remainders modulo the same positive h give the two low-bit inputs to XOR, each strictly below h."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.Present",
+      "kind": "nat_truncating_sub",
+      "justification": "Each natural quotient is cast to ℤ before j − i, preserving negative diagonals."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.SlopesConverge",
+      "kind": "division_operator",
+      "justification": "The denominator is the real cast of min(x,y), expressly required to be positive."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.SlopesConverge",
+      "kind": "nat_truncating_sub",
+      "justification": "The slope and ratio are real, so their difference can have either sign."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.SumCondition",
+      "kind": "division_operator",
+      "justification": "The quotient is real and Λ > 1 implies Λ^m > 0 and finite support below each cutoff. The ceiling follows division."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.alpha",
+      "kind": "division_operator",
+      "justification": "Both slopes exceed one, so each reciprocal is defined and 1 − 1/(λₛλ₋ₛ) is positive."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.bounded_error_converse_fails",
+      "kind": "division_operator",
+      "justification": "The density 2/3 is a real ratio with nonzero denominator in both occurrences."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.bounded_error_converse_fails",
+      "kind": "nat_truncating_sub",
+      "justification": "The count and D are cast to ℝ before the signed subtraction from the count."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.countError",
+      "kind": "nat_truncating_sub",
+      "justification": "The real count minus μₛ times the real cutoff records errors of either sign."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.discrepancy",
+      "kind": "junk_value_api",
+      "justification": "Side × Fin (T+1) is finite and inhabited even for T = 0. The real supremum is a maximum."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.exact_criterion_lower",
+      "kind": "division_operator",
+      "justification": "The minimum slope exceeds one. The proof derives K₀ ≥ 0 from an actual block, so ofReal preserves the real upper bound."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.exact_criterion_lower",
+      "kind": "nat_truncating_sub",
+      "justification": "Both the block residual and the minimum slope minus one are evaluated in ℝ."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.exact_criterion_upper",
+      "kind": "junk_value_api",
+      "justification": "J.Finite makes ncard the ordinary size and Γ < ⊤ ensures toReal returns the finite supremum."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.exact_criterion_upper",
+      "kind": "nat_truncating_sub",
+      "justification": "Real casts precede subtraction of the predicted coordinate from b."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.forwardConst",
+      "kind": "division_operator",
+      "justification": "The real denominator is positive by one_lt_lamMin and muMin_pos."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.forwardConst",
+      "kind": "nat_truncating_sub",
+      "justification": "The minimum slope is real, so 2λmin − 1 and λmin − 1 use real subtraction."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.forward_estimate",
+      "kind": "nat_truncating_sub",
+      "justification": "The absolute error is taken after subtracting real coordinates scaled by a real slope."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.fullSlope",
+      "kind": "division_operator",
+      "justification": "The real denominator 2h is positive since h = 2^k ≥ 1."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.fullSlope",
+      "kind": "junk_value_api",
+      "justification": "The radicand 1 + 4h² is positive, giving the positive real root."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.gamma",
+      "kind": "division_operator",
+      "justification": "The reciprocal uses the opposite slope, greater than one in the claimed domain."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.gamma",
+      "kind": "junk_value_api",
+      "justification": "The extended nonnegative supremum allows infinity. Terms with t < 0 contribute bottom, and ofReal preserves each absolute value for t ≥ 0."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.gamma",
+      "kind": "nat_truncating_sub",
+      "justification": "The rescalings and the sum of the two counts minus t are real, preserving negative deviations."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.halfSlopes",
+      "kind": "division_operator",
+      "justification": "The denominator √3 is strictly positive and the quotient is real."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.halfSlopes",
+      "kind": "junk_value_api",
+      "justification": "The positive radicand 3 gives its positive real square root."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.half_board_example",
+      "kind": "division_operator",
+      "justification": "Each 1/2 is real division by two, including the discrepancy threshold."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.jumpCount",
+      "kind": "junk_value_api",
+      "justification": "jumps_le_finite bounds the eligible pairs in a finite square for every real radius, even for infinite J."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.lineDist",
+      "kind": "division_operator",
+      "justification": "The real normalizing factor √(1+l²) is positive for all real l."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.lineDist",
+      "kind": "junk_value_api",
+      "justification": "The radicand is at least one. Its root is the length of either normal vector."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.mex",
+      "kind": "junk_value_api",
+      "justification": "followerValues_finite and blockStep_finite ensure a missing natural number in each mex use. The infimum therefore selects a least missing value."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.mu",
+      "kind": "division_operator",
+      "justification": "Every claimed slope exceeds one, so λₛ − 1 is positive in ℝ."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.wythoff_strip_theorem",
+      "kind": "division_operator",
+      "justification": "The conjunction retains the positive minimum slope gap and nonzero real denominators 2 and 3 in the component statements."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.wythoff_strip_theorem",
+      "kind": "junk_value_api",
+      "justification": "The quantitative upper bound keeps both J.Finite and Γ < ⊤ before using ncard and toReal."
+    },
+    {
+      "declaration": "BoundedStripsWythoffGamesDeletedDiagonals.wythoff_strip_theorem",
+      "kind": "nat_truncating_sub",
+      "justification": "The conjunction retains the real casts in the residuals and uses real slope differences throughout."
+    }
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0
+}

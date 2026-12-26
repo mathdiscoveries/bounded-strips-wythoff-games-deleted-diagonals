@@ -5,4 +5,4 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import Arxiv161203068WythoffGriDeepen
+public import BoundedStripsWythoffGamesDeletedDiagonals

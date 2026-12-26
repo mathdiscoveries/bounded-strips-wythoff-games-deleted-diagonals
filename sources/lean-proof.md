@@ -4,7 +4,7 @@ The Lean proof takes the route of `proof.md`. No step is assumed: the package ha
 literature. The tables name, for every numbered statement and every separate argument of `proof.md`, the
 library theorem that proves it. The word *replaced* marks a step for which Lean proves something else that
 does the same work, and the row says what. All names are in the namespace
-`Arxiv161203068WythoffGriDeepen`, and `h = 2 ^ k` throughout.
+`BoundedStripsWythoffGamesDeletedDiagonals`, and `h = 2 ^ k` throughout.
 
 ## Vocabulary
 
