@@ -216,7 +216,7 @@ sources:
     location: "Full text of Section 6 with Theorem 20 and Corollary 21, and of Theorem 16 with its proof; also Section 2, equation (2), and Section 8, equations (54) and (55); Electronic Journal of Combinatorics 27(1) (2020), P1.52"
     relationship: background
     author_endorsement: n/a
-    note: "Their greedy queens on a spiral have the coordinates of the cold positions with h = 1, no jumps and exactly the differences 0 and ±M_n kept, for their sequence M_n. Theorem 16 and Corollary 21 keep these within a bounded distance of the line whose slope is the Tribonacci constant. Also recalls Wythoff's formula for the classical game."
+    note: "Up to quarter turns about the origin, their greedy queens on a spiral are the points (X_n, Y_n) of the first quadrant. These points and their reflections (Y_n, X_n) are the cold positions with h = 1, no jumps and exactly the differences 0 and ±M_n kept, where M_n = Y_n − X_n. Theorem 16 and Corollary 21 keep these within a bounded distance of the line whose slope is the Tribonacci constant. Also recalls Wythoff's formula for the classical game."
   - title: "A modification of Wythoff's Nim"
     authors: ["Robbert Fokkink", "Dan Rust"]
     id: "https://arxiv.org/abs/1904.08339"
@@ -224,7 +224,7 @@ sources:
     location: "Section 1, p. 2, Theorem 1, Lemma 2 and Section 9; version 2"
     relationship: background
     author_endorsement: n/a
-    note: "Recalls from Blass and Fraenkel that every level occupies every diagonal of the classical game, and recalls the generalized Wythoff games with removals that differ by less than a fixed number. Splythoff Nim has the same cold positions as the greedy queens on a spiral, with bounded discrepancy quoted from Adamczewski."
+    note: "Recalls from Blass and Fraenkel that every level occupies every diagonal of the classical game, and recalls the generalized Wythoff games with removals that differ by less than a fixed number. With the smaller pile first, the cold positions of Splythoff Nim are the same points (X_n, Y_n) as for the greedy queens on a spiral, with bounded discrepancy quoted from Adamczewski."
   - title: "The Golden Sieve"
     authors: ["Benoit Cloitre"]
     id: "https://arxiv.org/abs/2602.17735"
@@ -323,7 +323,7 @@ related_formalizations:
   - title: "Refutation of the General Grid Conjecture for the (a, a) Wythoff Game at a = 47"
     id: "arxiv-1612-03068-wythoff-grid-conjecture"
     relationship: independent
-    note: "A package by the same author on another question from arXiv:1612.03068, the number of cold positions of the (a, a) game in a finite square. No code is shared. The identifier is the package slug."
+    note: "A package by the same author on another question from arXiv:1612.03068, the number of cold positions of the (a, a) game in a finite square. No code is shared."
 
 status:
   scope: "All 21 compared statements, with no external hypothesis."
